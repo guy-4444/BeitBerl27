@@ -9,11 +9,14 @@ public class Movie {
         SCI_FI,
     }
 
+    private final int id;
     private String title;
     private int duration;
     private GENRE genre;
+    public int code;
 
     public Movie(String title, int duration, GENRE genre) {
+        this.id = 1;
         this.title = title;
         this.duration = duration;
         this.genre = genre;
