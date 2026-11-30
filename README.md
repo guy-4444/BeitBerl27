@@ -17,7 +17,7 @@
 -   הגדירו שם קולנוע ומערך פרטי מסוג `Movie[]` בגודל 10.
 -   ממשו `boolean addMovie(Movie movie)` להוספת סרט לתא פנוי. החזירו `false` אם המערך מלא או אם הסרט הוא `null`.
 -   ממשו `Movie findMovie(String title)` לחיפוש לפי שם באמצעות `equalsIgnoreCase()`. החזירו `null` אם לא נמצא סרט.
--   ממשו `void printMovies()` להדפסת כל הסרטים ו-`void printMovies(String genre)` להדפסת סרטים מז׳אנר מסוים בלבד.
+-   ממשו `void printMovies()` להדפסת כל הסרטים ו-`void printMovies(Genre genre)` להדפסת סרטים מז׳אנר מסוים בלבד.
 -   ממשו `double getAverageDuration()` לחישוב משך הסרטים הממוצע. אם אין סרטים, החזירו 0.
 
 ## 3. המחלקה Main
