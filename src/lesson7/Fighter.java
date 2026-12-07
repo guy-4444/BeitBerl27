@@ -42,6 +42,8 @@ public class Fighter extends Airplane {
             System.out.println(getModel() + " can't fire - too slow");
             return;
         }
+
+        fuel--;
         numOfAmmo--;
         System.out.println(getModel() + " - fired. " + numOfAmmo + " ammo left");
     }

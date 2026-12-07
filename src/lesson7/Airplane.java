@@ -9,7 +9,7 @@ public class Airplane extends Object{
     private int topSpeed;
     private int speed;
     private int crew;
-    private int fuel = 100;
+    protected int fuel = 100;
     private String color = "White";
 
     public Airplane(String model, int topSpeed, int crew) {

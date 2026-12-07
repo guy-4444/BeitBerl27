@@ -14,6 +14,7 @@ public class PlaneManager {
         Airplane a = new Airplane("f1", 100, 2);
 
         Airplane b = p1;
+        b.fuel = -1;
 
         p1.setColor("Blue");
         f1.setColor("Black");
