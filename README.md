@@ -1,176 +1,456 @@
-# תרגיל Java – הורשה ודריסת מתודות (Inheritance & Override)
+# Java – Smart Home Simulator
 
-## מטרת התרגיל
+## תרגיל הכנה למבחן: הורשה ותכנות מונחה עצמים
 
-בתרגיל נבנה מערכת פשוטה לניהול תוכנות, משחקים ומשחקי רשת. מטרת התרגיל היא לתרגל הורשה, דריסת מתודות (`@Override`), שימוש ב־`super`, פולימורפיזם ושימוש ב־`instanceof`.
+### מטרת הפרויקט
 
-## חלק א׳ – בניית המחלקות
+עליכם לפתח סימולטור לניהול בית חכם. בבית מותקנים מכשירים מסוגים שונים, ולכל מכשיר יש מידע בסיסי משותף ופעולות ייחודיות. המערכת תנהל את כל המכשירים יחד, תאפשר להדליק ולכבות אותם ותפעיל כל מכשיר בהתאם לסוגו.
 
-יש לממש ארבע מחלקות בהתאם למבנה ההורשה הבא:
+בתרגיל תתרגלו הורשה (`extends`), מחלקות ומתודות מופשטות (`abstract`), הרשאות גישה (`private`, `public`), בנאים ו־`super`, דריסת מתודות (`@Override`), פולימורפיזם, שימוש ב־`final` על מחלקות ומתודות ושרשור setters בסגנון Builder.
+
+---
+
+## 1. היררכיית המחלקות
 
 ```mermaid
 classDiagram
-    direction TB
-    Program <|-- Game
-    Program <|-- Tool
-    Game <|-- OnlineGame
+    Device <|-- SmartLight
+    Device <|-- Thermostat
+    Device <|-- SecurityCamera
+    Device <|-- SmartLock
+    SmartLight <|-- RGBLight
 
-    class Program {
+    class Device {
+        <<abstract>>
+        -int nextId$
+        -int id
         -String name
-        -int size
-        +install() void
-        +run() void
+        -boolean poweredOn
+        +getId() int
+        +getName() String
+        +isPoweredOn() boolean
+        +turnOn() void
+        +turnOff() void
+        +operate()* void
+        +toString() String
     }
-    class Game {
-        -Genre genre
-        +run() void
-        +play() void
+    class SmartLight {
+        -int brightness
+        -int temperature
+        +setBrightness(int value) SmartLight
+        +setTemperature(int value) SmartLight
+        +operate() void
+        +toString() String
     }
-    class Tool {
+    class RGBLight {
+        -String color
+        +setColor(String color) RGBLight
+        +operate() void
+        +toString() String
     }
-    class OnlineGame {
-        -int players
-        +connect() void
-        +play() void
+    class Thermostat {
+        -int targetTemperature
+        +setTargetTemperature(int value) void
+        +operate() void
+        +toString() String
     }
-    class Genre {
-        <<enumeration>>
-        ACTION
-        STRATEGY
-        SPORTS
-        PUZZLE
-        ADVENTURE
+    class SecurityCamera {
+        -boolean nightVision
+        +setNightVision(boolean enabled) void
+        +operate() void
+        +toString() String
     }
-    Game ..> Genre
+    class SmartLock {
+        <<final>>
+        -boolean locked
+        +lock() void
+        +unlock() void
+        +operate() void
+        +toString() String
+    }
 ```
 
-### 1. Program – תוכנה
+**מקרא:** `+` מציין `public`, הסימן `-` מציין `private`, הסימן `$` מציין `static`, והסימן `*` מציין מתודה מופשטת. המחלקה `SmartLock` היא `final`. המתודות `turnOn()`, `turnOff()` ו־`isPoweredOn()` של `Device` הן `final`.
 
-מחלקת האב של כל סוגי התוכנות במערכת.
+---
 
-**תכונות:**
+## 2. מחלקת האב – Device
 
-| שם | טיפוס | תיאור |
+מחלקה מופשטת המייצגת מכשיר כללי בבית החכם. אין ליצור ממנה אובייקטים ישירות.
+
+### תכונות
+
+| תכונה | טיפוס | תיאור |
 |---|---|---|
-| `name` | `String` | שם התוכנה |
-| `size` | `int` | גודל התוכנה ב־MB |
+| `nextId` | `static int` | מונה משותף לכל המכשירים. מתחיל ב־1000 |
+| `id` | `int` | מזהה ייחודי הניתן אוטומטית בעת יצירת מכשיר |
+| `name` | `String` | שם המכשיר |
+| `poweredOn` | `boolean` | האם המכשיר מופעל. ברירת המחדל היא `false` |
 
-**מתודות:**
+כל התכונות יוגדרו כ־`private`.
 
-- `public void install()` – מדפיסה הודעה על התקנת התוכנה.
-- `public void run()` – מדפיסה הודעה על הפעלת התוכנה.
-
-### 2. Game – משחק
-
-מחלקה היורשת מהמחלקה `Program`.
-
-**תכונות נוספות:**
-
-| שם | טיפוס | תיאור |
-|---|---|---|
-| `genre` | `Genre` | סוג המשחק |
-
-יש להגדיר במחלקה `Game` את ה־`enum` הבא:
+### בנאי
 
 ```java
-public enum Genre {
-    ACTION, STRATEGY, SPORTS, PUZZLE, ADVENTURE
+public Device(String name)
+```
+
+הבנאי יקבל את שם המכשיר, יקצה לו מזהה אוטומטי ויעדכן את המונה עבור המכשיר הבא. אין לקבל את המזהה כפרמטר.
+
+### מתודות
+
+| חתימה | דרישה |
+|---|---|
+| `public int getId()` | החזרת המזהה |
+| `public String getName()` | החזרת השם |
+| `public final boolean isPoweredOn()` | החזרת מצב ההפעלה |
+| `public final void turnOn()` | שינוי מצב ההפעלה ל־`true` |
+| `public final void turnOff()` | שינוי מצב ההפעלה ל־`false` |
+| `public abstract void operate()` | כל סוג מכשיר יממש את הפעולה בדרך שונה |
+| `public String toString()` | החזרת מחרוזת הכוללת מזהה, שם ומצב הפעלה |
+
+אין להוסיף setter למזהה או למצב ההפעלה. שינוי מצב ההפעלה יתבצע רק באמצעות `turnOn()` ו־`turnOff()`.
+
+---
+
+## 3. SmartLight – תאורה חכמה
+
+יורשת ישירות מ־`Device`.
+
+### תכונות פרטיות
+
+| תכונה | טיפוס | ברירת מחדל | ערכים תקינים |
+|---|---|---|---|
+| `brightness` | `int` | 50 | 0–100 (כולל) |
+| `temperature` | `int` | 3000 | 2700–6500 (כולל, בקלווין) |
+
+### בנאי ומתודות
+
+```java
+public SmartLight(String name)
+public SmartLight setBrightness(int value)
+public SmartLight setTemperature(int value)
+```
+
+- הבנאי יקרא לבנאי של מחלקת האב.
+- כל setter יעדכן את התכונה המתאימה רק אם הערך תקין. אם אינו תקין, הערך הקודם יישמר.
+- שני ה־setters יחזירו את האובייקט הנוכחי (`this`), גם כאשר הערך אינו תקין, כדי לאפשר שרשור פעולות.
+- דרסו את `operate()` כך שתדפיס את שם המכשיר, עוצמת התאורה וטמפרטורת הצבע.
+- דרסו את `toString()` כך שתוסיף את התכונות הייחודיות למידע המתקבל ממחלקת האב.
+
+### דוגמה לשימוש בשרשור (Builder Setter)
+
+```java
+SmartLight light = new SmartLight("Living Room Light")
+        .setBrightness(80)
+        .setTemperature(4000);
+```
+
+---
+
+## 4. RGBLight – תאורה צבעונית
+
+יורשת מ־`SmartLight`, ולא ישירות מ־`Device`.
+
+### תכונה פרטית
+
+| תכונה | טיפוס | ברירת מחדל |
+|---|---|---|
+| `color` | `String` | `White` |
+
+### בנאי ומתודות
+
+```java
+public RGBLight(String name)
+public RGBLight setColor(String color)
+```
+
+- `setColor()` תשנה את הצבע ותחזיר את האובייקט הנוכחי. ניתן להניח שנמסר שם צבע תקין.
+- דרסו את `operate()`. הפעילו תחילה את המימוש של `SmartLight` באמצעות `super.operate()`, ולאחר מכן הדפיסו את הצבע.
+- דרסו את `toString()` והוסיפו את הצבע למידע של מחלקת האב.
+- אין להגדיר מחדש את `brightness` או `temperature`. יש להשתמש במתודות שהתקבלו בהורשה.
+
+דוגמה:
+
+```java
+RGBLight rgb = new RGBLight("Gaming Room Light");
+rgb.setColor("Blue");
+rgb.setBrightness(90).setTemperature(3500);
+```
+
+---
+
+## 5. Thermostat – בקר טמפרטורה
+
+יורשת ישירות מ־`Device`.
+
+### תכונה פרטית
+
+| תכונה | טיפוס | ברירת מחדל |
+|---|---|---|
+| `targetTemperature` | `int` | 22 |
+
+### בנאי ומתודות
+
+```java
+public Thermostat(String name)
+public void setTargetTemperature(int value)
+```
+
+- ניתן לקבוע טמפרטורה בטווח 16–30 מעלות, כולל. ערך לא תקין לא ישנה את הטמפרטורה הקודמת.
+- דרסו את `operate()` כך שתדפיס שהמכשיר מווסת את הטמפרטורה לטמפרטורת היעד.
+- דרסו את `toString()` והוסיפו את טמפרטורת היעד.
+
+---
+
+## 6. SecurityCamera – מצלמת אבטחה
+
+יורשת ישירות מ־`Device`.
+
+### תכונה פרטית
+
+| תכונה | טיפוס | ברירת מחדל |
+|---|---|---|
+| `nightVision` | `boolean` | `false` |
+
+### בנאי ומתודות
+
+```java
+public SecurityCamera(String name)
+public void setNightVision(boolean enabled)
+```
+
+- דרסו את `operate()` כך שתדפיס שהמצלמה מקליטה, כולל מצב ראיית הלילה.
+- דרסו את `toString()` והוסיפו את מצב ראיית הלילה.
+
+---
+
+## 7. SmartLock – מנעול חכם
+
+יורשת ישירות מ־`Device`. יש להגדיר מחלקה זו כ־`final`, כך שלא יהיה ניתן ליצור מחלקה שיורשת ממנה.
+
+### תכונה פרטית
+
+| תכונה | טיפוס | ברירת מחדל |
+|---|---|---|
+| `locked` | `boolean` | `true` |
+
+### בנאי ומתודות
+
+```java
+public SmartLock(String name)
+public void lock()
+public void unlock()
+```
+
+- `lock()` תנעל את המנעול ו־`unlock()` תפתח אותו. לצורך הסימולציה פעולות אלה מותרות גם כשהמכשיר כבוי.
+- דרסו את `operate()` כך שתדפיס את מצב הנעילה הנוכחי.
+- דרסו את `toString()` והוסיפו את מצב הנעילה.
+
+---
+
+## 8. SmartHomeManager – ניהול המערכת
+
+צרו מחלקה בשם `SmartHomeManager`, אשר אינה יורשת מאף אחת ממחלקות המכשירים.
+
+### א. יצירת מכשירים
+
+ממשו מתודה:
+
+```java
+private Device[] generateDevices()
+```
+
+המתודה תיצור ותחזיר מערך אחד מסוג `Device[]`, המכיל עשרה מכשירים בסדר המופיע בטבלה. תחילה הגדירו את מאפייניהם בהתאם לנתונים, אך השאירו את כולם כבויים.
+
+| אינדקס | סוג | שם | הגדרות |
+|---:|---|---|---|
+| 0 | `SmartLight` | Living Room Light | Brightness: 80, Temperature: 4000 |
+| 1 | `SmartLight` | Kitchen Light | Brightness: 60, Temperature: 5000 |
+| 2 | `RGBLight` | Gaming Room Light | Brightness: 90, Temperature: 3500, Color: Blue |
+| 3 | `RGBLight` | Bedroom Light | Brightness: 30, Temperature: 2700, Color: Purple |
+| 4 | `Thermostat` | Living Room AC | Target: 24 |
+| 5 | `Thermostat` | Bedroom AC | Target: 20 |
+| 6 | `SecurityCamera` | Entrance Camera | Night Vision: true |
+| 7 | `SecurityCamera` | Garden Camera | Night Vision: false |
+| 8 | `SmartLock` | Front Door | Locked |
+| 9 | `SmartLock` | Back Door | Unlocked |
+
+השתמשו בשרשור setters לפחות פעמיים בעת יצירת המכשירים. את ההגדרות הייחודיות לכל סוג ניתן לקבוע לפני הכנסתו למערך.
+
+### ב. מתודות לניהול המכשירים
+
+```java
+public void printDevices(Device[] devices)
+public void operateActiveDevices(Device[] devices)
+public int countActiveDevices(Device[] devices)
+public void turnOffAllDevices(Device[] devices)
+public void start()
+```
+
+| מתודה | דרישה |
+|---|---|
+| `printDevices` | מעבר על המערך והדפסת כל המכשירים באמצעות `toString()` |
+| `operateActiveDevices` | מעבר על המערך והפעלת `operate()` רק עבור מכשירים דולקים |
+| `countActiveDevices` | החזרת מספר המכשירים הדולקים |
+| `turnOffAllDevices` | כיבוי כל המכשירים במערך |
+
+**דרישה מרכזית:** בארבע המתודות לניהול המערך, יש להשתמש במשתנים מסוג `Device` ובפולימורפיזם. אין להשתמש ב־`instanceof`, בהמרת טיפוסים (casting), בבדיקת שם המחלקה או ב־`switch` לפי סוג המכשיר כדי לבחור איזו פעולה להפעיל.
+
+### ג. הרצת התוכנית
+
+במתודה `start()` בצעו את הפעולות הבאות, לפי הסדר:
+
+1. צרו את מערך המכשירים באמצעות `generateDevices()`.
+2. הדפיסו את כל המכשירים.
+3. הדליקו את המכשירים באינדקסים 0, 2, 4, 6 ו־9.
+4. הדפיסו את מספר המכשירים הדולקים (אמור להיות 5).
+5. הפעילו את `operateActiveDevices()`.
+6. כבו את המכשיר באינדקס 2. הדפיסו שוב את מספר המכשירים הדולקים (אמור להיות 4).
+7. כבו את כל המכשירים והדפיסו את מספר המכשירים הדולקים (אמור להיות 0).
+8. הדפיסו שוב את כל המכשירים כדי לוודא שמצבם השתנה.
+
+צרו מחלקה נוספת בשם `Main` עם המתודה `main`, אשר תיצור אובייקט מסוג `SmartHomeManager` ותקרא ל־`start()`.
+
+---
+
+## 9. פלט לדוגמה
+
+דוגמה לחלק הראשון של הדפסת המכשירים (אין חובה להשתמש בעיצוב זהה):
+
+```text
+#1000 | Living Room Light  | OFF | Brightness: 80% | Temperature: 4000K
+#1001 | Kitchen Light      | OFF | Brightness: 60% | Temperature: 5000K
+#1002 | Gaming Room Light  | OFF | Brightness: 90% | Temperature: 3500K | Color: Blue
+...
+#1009 | Back Door          | OFF | Unlocked
+```
+
+לאחר הדלקת חמשת המכשירים, פלט אפשרי:
+
+```text
+Active devices: 5
+
+Operating active devices:
+Living Room Light: Lighting at 80%, 4000K
+Gaming Room Light: Lighting at 90%, 3500K
+Gaming Room Light: Color is Blue
+Living Room AC: Regulating temperature to 24 C
+Entrance Camera: Recording (Night Vision: ON)
+Back Door: Unlocked
+
+Active devices: 4
+Active devices: 0
+```
+
+---
+
+## 10. בדיקות עצמיות לפני הגשה
+
+- [ ] לכל עשרת המכשירים מזהה ייחודי, כולל מכשירים מסוגים שונים.
+- [ ] כל תכונות המחלקות הן `private` ואין שכפול של תכונות שהתקבלו בהורשה.
+- [ ] כל המכשירים כבויים מיד לאחר יצירתם.
+- [ ] מתודות ההדלקה והכיבוי אינן ניתנות לדריסה.
+- [ ] שרשור setters משנה את שתי התכונות של `SmartLight` ומחזיר את אותו אובייקט.
+- [ ] ערך לא תקין, למשל `setBrightness(150)` או `setTargetTemperature(40)`, אינו משנה את הערך הקודם.
+- [ ] `RGBLight` מציג את המידע של `Device`, של `SmartLight` ואת הצבע שלו, ללא שכפול קוד מיותר.
+- [ ] הפעלת `operateActiveDevices()` אינה מפעילה מכשירים כבויים, והמתודה הנכונה מופעלת לכל סוג מכשיר.
+- [ ] לאחר כיבוי כל המכשירים, `countActiveDevices()` מחזירה 0.
+- [ ] התוכנית מתקמפלת ורצה ללא שגיאות.
+
+---
+
+## 11. שאלות הכנה למבחן
+
+עבור כל קטע קוד, קבעו האם הוא מתקמפל. אם כן, הסבירו מה יקרה בזמן הריצה. אם לא, הסבירו את הסיבה. אין להשאיר בקוד הפרויקט קטעים שאינם מתקמפלים.
+
+### שאלה 1
+
+```java
+Device d = new Device("Test");
+```
+
+### שאלה 2
+
+```java
+Device d = new RGBLight("Desk Light");
+d.turnOn();
+d.operate();
+```
+
+### שאלה 3
+
+```java
+Device d = new SmartLight("Desk Light");
+d.setBrightness(70);
+```
+
+### שאלה 4
+
+```java
+SmartLight light = new RGBLight("Desk Light");
+light.setColor("Red");
+```
+
+### שאלה 5
+
+```java
+public class AdvancedLock extends SmartLock {
+    public AdvancedLock(String name) {
+        super(name);
+    }
 }
 ```
 
-**מתודות:**
+### שאלה 6
 
-- `public void play()` – מדפיסה הודעה על התחלת המשחק.
-- `public void run()` – דורסת את המתודה של מחלקת האב. תחילה מבצעת את פעולת ההפעלה המקורית של התוכנה, ולאחר מכן קוראת למתודה `play()`.
+הוסיפו באופן זמני את המתודה הבאה למחלקה `SmartLight`:
 
-### 3. Tool – תוכנת עזר
-
-מחלקה היורשת מהמחלקה `Program`.
-
-למחלקה אין תכונות או מתודות נוספות בשלב זה. היא משתמשת במתודות שירשה ממחלקת האב.
-
-### 4. OnlineGame – משחק רשת
-
-מחלקה היורשת מהמחלקה `Game`.
-
-**תכונות נוספות:**
-
-| שם | טיפוס | תיאור |
-|---|---|---|
-| `players` | `int` | מספר השחקנים במשחק |
-
-**מתודות:**
-
-- `public void connect()` – מדפיסה הודעה על התחברות לשרת המשחק.
-- `public void play()` – דורסת את המתודה של מחלקת האב. תחילה מבצעת את פעולת ההתחברות לשרת באמצעות `connect()`, ולאחר מכן מבצעת את פעולת המשחק המקורית של `Game`.
-
-אין לדרוס את `run()` במחלקה `OnlineGame`. יש להשתמש במתודה שהתקבלה בירושה מהמחלקה `Game`.
-
-## חלק ב׳ – דרישות מימוש
-
-- יש להגדיר את כל התכונות כ־`private`.
-- יש לממש בנאים מתאימים ולהשתמש ב־`super` להעברת נתונים למחלקת האב.
-- יש לממש מתודות Get ו־Set מתאימות לתכונות.
-- יש להשתמש ב־`@Override` בכל מתודה שדורסת מתודה של מחלקת האב.
-- יש להשתמש ב־`super` כאשר נדרש להפעיל את המימוש המקורי של מתודה שנדרסה. אין לשכפל את הקוד של מחלקת האב.
-- כל פעולה תדפיס הודעה פשוטה הכוללת את שם התוכנה ואת הפעולה המתבצעת. אין צורך לממש התקנה, הפעלה, משחק או התחברות אמיתיים.
-
-## חלק ג׳ – המחלקה Main
-
-במתודה `main` יש ליצור מערך מסוג `Program[]` המכיל שש תוכנות:
-
-| סוג האובייקט | כמות | דוגמאות לשמות |
-|---|---:|---|
-| `Tool` | 2 | Calculator, Notepad |
-| `Game` | 2 | Tetris, Sudoku |
-| `OnlineGame` | 2 | Minecraft, Fortnite |
-
-יש לבחור ערכים מתאימים לשאר התכונות של כל אובייקט.
-
-באמצעות לולאות על המערך, יש לבצע את שלוש המשימות הבאות:
-
-1. להתקין את כל התוכנות באמצעות `install()`.
-2. להפעיל את כל התוכנות באמצעות `run()`.
-3. לעבור שוב על המערך ולהפעיל את `play()` רק עבור אובייקטים שהם משחקים, כולל משחקי רשת. יש להשתמש ב־`instanceof` ובהמרת טיפוס (Casting) במידת הצורך.
-
-**שימו לב:** בשלב השלישי המשחקים יופעלו שוב באמצעות `play()`, משום שהמתודה `run()` כבר מפעילה אותה באופן אוטומטי. הדבר מכוון ונועד לתרגל גם פולימורפיזם וגם זיהוי טיפוס של אובייקט.
-
-## חלק ד׳ – דוגמאות לפלט צפוי
-
-קריאה ל־`run()` על אובייקט מסוג `Tool`:
-
-```text
-Running Calculator
+```java
+@Override
+public void turnOn() {
+    System.out.println("Light is on");
+}
 ```
 
-קריאה ל־`run()` על אובייקט מסוג `Game`:
+### שאלה 7
 
-```text
-Running Tetris
-Playing Tetris
+הוסיפו באופן זמני את המתודה הבאה למחלקה `RGBLight`:
+
+```java
+public void resetBrightness() {
+    brightness = 50;
+}
 ```
 
-קריאה ל־`run()` על אובייקט מסוג `OnlineGame`:
+כיצד ניתן להשיג את אותה התוצאה בצורה חוקית, מבלי לשנות את הרשאות הגישה של התכונה?
 
-```text
-Running Fortnite
-Connecting Fortnite to server
-Playing Fortnite
+### שאלה 8
+
+```java
+RGBLight rgb = new RGBLight("Desk Light");
+rgb.setBrightness(80).setColor("Green");
 ```
 
-קריאה ישירה ל־`play()` על אובייקט מסוג `OnlineGame`:
+התייחסו לטיפוס המוחזר מהמתודה `setBrightness()` ולמשמעותו עבור המשך השרשור.
 
-```text
-Connecting Fortnite to server
-Playing Fortnite
-```
+### שאלות הבנה נוספות
 
-הניסוח המדויק של ההודעות אינו מחייב, אך יש להקפיד על סדר הפעולות.
+- מה ההבדל בין מחלקה `abstract` למחלקה `final`?
+- מה ההבדל בין מתודה `abstract` למתודה `final`?
+- מה יקרה אם נוסיף סוג מכשיר חדש שיורש מ־`Device`, מבלי לממש את `operate()` ומבלי להגדיר אותו כ־`abstract`?
+- האם הסרת `@Override` מעל מימוש תקין של `operate()` מבטלת את הדריסה? מה היתרון בשימוש באנוטציה?
+- האם נצטרך לשנות את `operateActiveDevices()` אם נוסיף סוג מכשיר חדש? נמקו.
+- מה ההבדל בין setter רגיל לבין setter שמחזיר `this`?
 
-## חלק ה׳ – שאלות למחשבה
+---
 
-1. מדוע אין צורך לממש את `install()` בכל אחת מהמחלקות היורשות?
-2. מדוע קריאה ל־`run()` על משחק רשת מפעילה גם את `connect()`, אף על פי שלא דרסנו את `run()` במחלקה `OnlineGame`?
-3. מדוע לא ניתן לקרוא ישירות ל־`play()` על כל איבר במערך מסוג `Program[]`?
-4. מה ההבדל בין קריאה למתודה באמצעות `super` לבין קריאה רגילה למתודה שנדרסה?
+## 12. הנחיות הגשה
 
+- כל מחלקה תיכתב בקובץ Java נפרד.
+- השתמשו בבנאים, ב־`super` וב־`@Override` במקומות המתאימים.
+- השתמשו ב־`super.toString()` כדי להימנע משכפול המידע המשותף.
+- השתמשו במערכים ובלולאות. אין צורך ב־`ArrayList`, ב־interfaces, בספריות חיצוניות או בממשק גרפי.
+- צרפו את קוד המקור ותשובות לשאלות ההכנה למבחן.
+
+**בהצלחה!**
