@@ -1,3 +1,4 @@
+import lesson10.Lesson10Main;
 import lesson4.Lesson4Main;
 import lesson5.Lesson5Main;
 import lesson6.Lesson6Main;
@@ -8,7 +9,7 @@ import lesson9.Lesson9Main;
 public class Main {
 
     public static void main(String[] args) {
-        new Lesson9Main().start();
+        new Lesson10Main().start();
 
     }
 
