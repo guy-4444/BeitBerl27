@@ -1,4 +1,6 @@
 import lesson10.Lesson10Main;
+import lesson11.Lesson11Main;
+import lesson11.Smartwatch;
 import lesson4.Lesson4Main;
 import lesson5.Lesson5Main;
 import lesson6.Lesson6Main;
@@ -9,7 +11,7 @@ import lesson9.Lesson9Main;
 public class Main {
 
     public static void main(String[] args) {
-        new Lesson10Main().start();
+        new Lesson11Main().start();
 
     }
 

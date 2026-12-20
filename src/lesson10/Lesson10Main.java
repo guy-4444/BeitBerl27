@@ -1,13 +1,14 @@
 package lesson10;
 
 import utils.MermaidClassDiagramGenerator;
+import utils.diagram.ClassDiagramGenerator;
 
 public class Lesson10Main {
 
     public void start() {
         System.out.println(" - - -Lesson10Main- - - ");
 //        mermaid();
-
+        classDiagram();
 
         Object[] items = {
                 new Laptop(),
@@ -64,6 +65,33 @@ public class Lesson10Main {
                 Chargeable.class
         );
         System.out.println(mermaid);
+    }
+
+    /** Draws the diagram locally (no Mermaid): saves diagrams/lesson10.svg and opens it in the browser. */
+    private void classDiagram() {
+        ClassDiagramGenerator.Options options = new ClassDiagramGenerator.Options()
+                .includeGettersSetters(true)
+                .includeFields(true)
+                .includeParameters(true)
+                .includeToString(false)
+                .showLegend(true)
+                .includeConstructors(false)
+                .title("Lesson 10 - Interfaces & Abstract Classes");
+
+        ClassDiagramGenerator.generateForClasses(options,
+                Computer.class,
+                Device.class,
+                Drill.class,
+                ElectricTool.class,
+                Hammer.class,
+                Laptop.class,
+                Sander.class,
+                Smartphone.class,
+                Tool.class,
+                Aiable.class,
+                Mobile.class,
+                Chargeable.class
+        );
     }
 
 }
