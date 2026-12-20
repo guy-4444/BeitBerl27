@@ -120,3 +120,120 @@ Alarm! Count: 2
 - אין להשתמש ב-`instanceof`, בהמרות טיפוסים או בבדיקת סוג המכשיר בתוך המחלקה `Button`.
 - אין להשתמש ב-`ArrayList`. בחלק ב' השתמשו במערך רגיל.
 - אין צורך ב-`Timer` או ב-`Thread`.
+
+
+---
+
+## חלק ג' - אתגר למתקדמים (למי שסיים)
+
+**זמן מומלץ נוסף: 15–20 דקות**
+
+במערכת הקיימת ניתן לחבר מספר מכשירים לכפתור אחד. כעת נרצה לתמוך בשינויים בחיבורים בזמן הריצה של התוכנית.
+
+### 1. ניהול מאזינים
+
+שדרגו את המחלקה `Button`:
+
+- אין לאפשר רישום של אותו אובייקט יותר מפעם אחת לאותו כפתור. במקרה של רישום כפול, אין לבצע פעולה.
+- הוסיפו פעולה בשם `removeListener(Clickable listener)` המנתקת מאזין מהכפתור.
+- אם המאזין אינו רשום, אין לבצע פעולה ואין לזרוק שגיאה.
+- לאחר הסרת מאזין, ניתן להוסיף מאזין אחר במקומו.
+- יש לשמור על סדר הרישום של יתר המאזינים. מאזין שנרשם מחדש יתווסף בסוף סדר הרישום.
+
+### 2. חיבור מכשיר למספר כפתורים
+
+הוסיפו לכל אחת ממחלקות המכשירים פעולה בשם `disconnect(Button button)` המנתקת את המכשיר מהכפתור הנתון בלבד.
+
+מכשיר יכול להיות מחובר למספר כפתורים במקביל. ניתוק מכפתור אחד אינו משפיע על החיבורים לכפתורים אחרים.
+
+שימו לב: מצב המכשיר ומונה הלחיצות שייכים לאובייקט עצמו, ולא לכפתור שמפעיל אותו.
+
+#### בדיקת המימוש
+
+```java
+Button b1 = new Button();
+Button b2 = new Button();
+
+SmartLight light = new SmartLight();
+SmartAlarm alarm = new SmartAlarm();
+
+light.connect(b1);
+alarm.connect(b1);
+light.connect(b2);
+light.connect(b1); // Duplicate registration
+
+b1.click();
+b2.click();
+
+light.disconnect(b1);
+b1.click();
+b2.click();
+
+light.connect(b1);
+b1.click();
+
+alarm.disconnect(b1);
+alarm.disconnect(b1);
+b1.click();
+```
+
+פלט צפוי:
+
+```text
+Light is ON
+Alarm! Count: 1
+Light is OFF
+Alarm! Count: 2
+Light is ON
+Alarm! Count: 3
+Light is OFF
+Light is ON
+```
+
+בדקו גם מה קורה כאשר כפתור מכיל חמישה מאזינים, מסירים אחד מהם ולאחר מכן מוסיפים מאזין חדש.
+
+### 3. אתגר נוסף - סצנה חכמה (Smart Scene)
+
+בבית חכם ניתן להגדיר סצנה שמפעילה כמה מכשירים יחד, למשל סצנת יציאה מהבית.
+
+צרו מחלקה `SmartScene` המממשת את הממשק `Clickable`:
+
+- הסצנה יכולה להכיל עד שלושה מכשירים מסוג `Clickable`.
+- הפעולה `addDevice(Clickable device)` מוסיפה מכשיר לסצנה. אם הוא כבר קיים או שהסצנה מלאה, אין להוסיף אותו.
+- הפעולה `connect(Button button)` מחברת את הסצנה לכפתור.
+- הפעולה `disconnect(Button button)` מנתקת את הסצנה מהכפתור.
+- בעת קבלת לחיצה, הסצנה מעבירה את ההודעה לכל המכשירים הרשומים בה לפי סדר הרישום.
+
+מנקודת המבט של הכפתור, הסצנה היא מאזין אחד בלבד, גם אם היא מכילה מספר מכשירים.
+
+אין צורך לתמוך בסצנות בתוך סצנות.
+
+#### בדיקת המימוש
+
+```java
+Button button = new Button();
+
+SmartLight light = new SmartLight();
+SmartAlarm alarm = new SmartAlarm();
+
+SmartScene scene = new SmartScene();
+scene.addDevice(light);
+scene.addDevice(alarm);
+scene.connect(button);
+
+button.click();
+button.click();
+```
+
+פלט צפוי:
+
+```text
+Light is ON
+Alarm! Count: 1
+Light is OFF
+Alarm! Count: 2
+```
+
+**אין לשנות את הממשק `Clickable` או את המחלקה `Button` לצורך הוספת המחלקה `SmartScene`.**
+
+גם בחלק זה יש להשתמש במערכים רגילים בלבד.
