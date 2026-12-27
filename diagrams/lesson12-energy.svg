@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1238" height="1247" viewBox="0 0 1238 1247" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace">
+<title>Lesson 10 - Interfaces &amp; Abstract Classes</title>
+<defs>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="140%">
+    <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.15"/>
+  </filter>
+</defs>
+<style>
+  .title { font-size: 18px; font-weight: 700; }
+  .stereo { font-size: 11px; }
+  .name { font-size: 14px; font-weight: 700; }
+  .member { font-size: 12.5px; }
+  .tag { font-size: 11px; fill: #6b7280; font-style: normal; }
+  .legend { font-size: 12px; }
+  .legend-title { font-size: 12.5px; font-weight: 700; }
+  .casing { fill: none; stroke: #ffffff; stroke-width: 7; }
+  .extends { fill: none; stroke: #1f2937; stroke-width: 1.6; }
+  .implements { fill: none; stroke: #2563eb; stroke-width: 1.6; stroke-dasharray: 7 5; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="50" class="title" fill="#1f2937">Lesson 10 - Interfaces &amp; Abstract Classes</text>
+<g transform="translate(32 0)">
+<path class="casing" d="M66.5 621 L66.5 725"/>
+<path class="extends" d="M66.5 621 L66.5 725"/>
+<path class="casing" d="M93.3 840 L93.3 908"/>
+<path class="extends" d="M93.3 840 L93.3 908"/>
+<path class="casing" d="M157 187 L157 869.4 Q157 874 152.4 874 L152.4 874 Q147.8 874 147.8 878.6 L147.8 908"/>
+<path class="implements" d="M157 187 L157 869.4 Q157 874 152.4 874 L152.4 874 Q147.8 874 147.8 878.6 L147.8 908"/>
+<path class="casing" d="M625.2 456 L625.2 484 Q625.2 490 619.2 490 L494 490 Q488 490 488 496 L488 524"/>
+<path class="implements" d="M625.2 456 L625.2 484 Q625.2 490 619.2 490 L494 490 Q488 490 488 496 L488 524"/>
+<path class="casing" d="M256.8 187 L256.8 524"/>
+<path class="implements" d="M256.8 187 L256.8 524"/>
+<path class="casing" d="M611.2 255 L611.2 283 Q611.2 289 605.2 289 L597.2 289 Q591.2 289 591.2 295 L591.2 524"/>
+<path class="implements" d="M611.2 255 L611.2 283 Q611.2 289 605.2 289 L597.2 289 Q591.2 289 591.2 295 L591.2 524"/>
+<path class="casing" d="M867.2 456 L867.2 524"/>
+<path class="implements" d="M867.2 456 L867.2 524"/>
+<path class="casing" d="M746.2 255 L746.2 323"/>
+<path class="extends" d="M746.2 255 L746.2 323"/>
+<g>
+<clipPath id="box0"><rect x="6.5" y="524" width="120" height="85" rx="6"/></clipPath>
+<rect x="6.5" y="524" width="120" height="85" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box0)"><rect x="6.5" y="524" width="120" height="53" fill="#fef2f2"/><rect x="6.5" y="524" width="120" height="5" fill="#dc2626"/></g>
+<line x1="6.5" y1="577" x2="126.5" y2="577" stroke="#d1d5db" stroke-width="1"/>
+<rect x="6.5" y="524" width="120" height="85" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="66.5" y="549" class="stereo" fill="#dc2626" text-anchor="middle">«abstract»</text>
+<text x="66.5" y="567" class="name" fill="#1f2937" text-anchor="middle" font-style="italic">Item</text>
+<text x="18.5" y="597" class="member" fill="#1f2937"><tspan>+printItem()</tspan></text>
+</g>
+<g>
+<clipPath id="box1"><rect x="0" y="725" width="133" height="103" rx="6"/></clipPath>
+<rect x="0" y="725" width="133" height="103" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box1)"><rect x="0" y="725" width="133" height="53" fill="#fef2f2"/><rect x="0" y="725" width="133" height="5" fill="#dc2626"/></g>
+<line x1="0" y1="778" x2="133" y2="778" stroke="#d1d5db" stroke-width="1"/>
+<rect x="0" y="725" width="133" height="103" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="66.5" y="750" class="stereo" fill="#dc2626" text-anchor="middle">«abstract»</text>
+<text x="66.5" y="768" class="name" fill="#1f2937" text-anchor="middle" font-style="italic">Device</text>
+<text x="12" y="798" class="member" fill="#1f2937"><tspan>+recycle()</tspan></text>
+<text x="12" y="816" class="member" fill="#1f2937"><tspan>+printDevice()</tspan></text>
+</g>
+<g>
+<clipPath id="box2"><rect x="28.8" y="908" width="129" height="85" rx="6"/></clipPath>
+<rect x="28.8" y="908" width="129" height="85" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box2)"><rect x="28.8" y="908" width="129" height="53" fill="#f3f4f6"/></g>
+<line x1="28.8" y1="961" x2="157.8" y2="961" stroke="#d1d5db" stroke-width="1"/>
+<rect x="28.8" y="908" width="129" height="85" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="93.3" y="939.5" class="name" fill="#1f2937" text-anchor="middle">MobileDevice</text>
+<text x="40.8" y="981" class="member" fill="#1f2937"><tspan>+ff()</tspan></text>
+</g>
+<g>
+<clipPath id="box3"><rect x="146.9" y="72" width="120" height="103" rx="6"/></clipPath>
+<rect x="146.9" y="72" width="120" height="103" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box3)"><rect x="146.9" y="72" width="120" height="53" fill="#eff6ff"/></g>
+<line x1="146.9" y1="125" x2="266.9" y2="125" stroke="#bfdbfe" stroke-width="1"/>
+<rect x="146.9" y="72" width="120" height="103" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="206.9" y="97" class="stereo" fill="#2563eb" text-anchor="middle">«interface»</text>
+<text x="206.9" y="115" class="name" fill="#1e40af" text-anchor="middle">Recycleable</text>
+<text x="158.9" y="145" class="member" fill="#1f2937"><tspan>+recycle()</tspan></text>
+<text x="158.9" y="163" class="member" fill="#1f2937"><tspan>-calculate()</tspan></text>
+</g>
+<g>
+<clipPath id="box4"><rect x="181" y="524" width="317" height="121" rx="6"/></clipPath>
+<rect x="181" y="524" width="317" height="121" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box4)"><rect x="181" y="524" width="317" height="53" fill="#f3f4f6"/></g>
+<line x1="181" y1="577" x2="498" y2="577" stroke="#d1d5db" stroke-width="1"/>
+<rect x="181" y="524" width="317" height="121" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="339.5" y="555.5" class="name" fill="#1f2937" text-anchor="middle">HybridBattery</text>
+<text x="193" y="597" class="member" fill="#2563eb"><tspan>+recycle()</tspan><tspan dx="7" class="tag">«override»</tspan></text>
+<text x="193" y="615" class="member" fill="#2563eb"><tspan>+wirelessType(type : String)</tspan><tspan dx="7" class="tag">«override»</tspan></text>
+<text x="193" y="633" class="member" fill="#2563eb"><tspan>+charge()</tspan><tspan dx="7" class="tag">«override»</tspan></text>
+</g>
+<g>
+<clipPath id="box5"><rect x="546" y="524" width="262" height="103" rx="6"/></clipPath>
+<rect x="546" y="524" width="262" height="103" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box5)"><rect x="546" y="524" width="262" height="53" fill="#f3f4f6"/></g>
+<line x1="546" y1="577" x2="808" y2="577" stroke="#d1d5db" stroke-width="1"/>
+<rect x="546" y="524" width="262" height="103" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="677" y="555.5" class="name" fill="#1f2937" text-anchor="middle">PowerBank</text>
+<text x="558" y="597" class="member" fill="#2563eb"><tspan>+charge()</tspan><tspan dx="7" class="tag">«override»</tspan></text>
+<text x="558" y="615" class="member" fill="#2563eb"><tspan>+input(type : String)</tspan><tspan dx="7" class="tag">«override»</tspan></text>
+</g>
+<g>
+<clipPath id="box6"><rect x="856" y="524" width="317" height="103" rx="6"/></clipPath>
+<rect x="856" y="524" width="317" height="103" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box6)"><rect x="856" y="524" width="317" height="53" fill="#f3f4f6"/></g>
+<line x1="856" y1="577" x2="1173" y2="577" stroke="#d1d5db" stroke-width="1"/>
+<rect x="856" y="524" width="317" height="103" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="1014.5" y="555.5" class="name" fill="#1f2937" text-anchor="middle">MagneticPowerBank</text>
+<text x="868" y="597" class="member" fill="#2563eb"><tspan>+wirelessType(type : String)</tspan><tspan dx="7" class="tag">«override»</tspan></text>
+<text x="868" y="615" class="member" fill="#2563eb"><tspan>+charge()</tspan><tspan dx="7" class="tag">«override»</tspan></text>
+</g>
+<g>
+<clipPath id="box7"><rect x="601.2" y="72" width="203" height="171" rx="6"/></clipPath>
+<rect x="601.2" y="72" width="203" height="171" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box7)"><rect x="601.2" y="72" width="203" height="53" fill="#eff6ff"/></g>
+<line x1="601.2" y1="125" x2="804.2" y2="125" stroke="#bfdbfe" stroke-width="1"/>
+<line x1="601.2" y1="157" x2="804.2" y2="157" stroke="#bfdbfe" stroke-width="1"/>
+<rect x="601.2" y="72" width="203" height="171" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="702.7" y="97" class="stereo" fill="#2563eb" text-anchor="middle">«interface»</text>
+<text x="702.7" y="115" class="name" fill="#1e40af" text-anchor="middle">Chargeable</text>
+<text x="613.2" y="145" class="member" fill="#1f2937"><tspan text-decoration="underline">+battery : int[]</tspan><tspan dx="7" class="tag">«final»</tspan></text>
+<text x="613.2" y="177" class="member" fill="#1f2937"><tspan>+batteryStatus() : int</tspan></text>
+<text x="613.2" y="195" class="member" fill="#1f2937"><tspan>+recycle()</tspan></text>
+<text x="613.2" y="213" class="member" fill="#2563eb" font-style="italic"><tspan>+charge()</tspan></text>
+<text x="613.2" y="231" class="member" fill="#2563eb" font-style="italic"><tspan>+input(type : String)</tspan></text>
+</g>
+<g>
+<clipPath id="box8"><rect x="615.2" y="323" width="262" height="121" rx="6"/></clipPath>
+<rect x="615.2" y="323" width="262" height="121" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box8)"><rect x="615.2" y="323" width="262" height="53" fill="#eff6ff"/></g>
+<line x1="615.2" y1="376" x2="877.2" y2="376" stroke="#bfdbfe" stroke-width="1"/>
+<rect x="615.2" y="323" width="262" height="121" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="746.2" y="348" class="stereo" fill="#2563eb" text-anchor="middle">«interface»</text>
+<text x="746.2" y="366" class="name" fill="#1e40af" text-anchor="middle">WirelessChargeable</text>
+<text x="627.2" y="396" class="member" fill="#2563eb"><tspan>+recycle()</tspan><tspan dx="7" class="tag">«override»</tspan></text>
+<text x="627.2" y="414" class="member" fill="#2563eb" font-style="italic"><tspan>+wirelessType(type : String)</tspan></text>
+<text x="627.2" y="432" class="member" fill="#2563eb"><tspan>+input(type : String)</tspan><tspan dx="7" class="tag">«override»</tspan></text>
+</g>
+<path d="M157 175 L150 187 L164 187 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M256.8 175 L249.8 187 L263.8 187 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M611.2 243 L604.2 255 L618.2 255 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M746.2 243 L739.2 255 L753.2 255 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M625.2 444 L618.2 456 L632.2 456 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M867.2 444 L860.2 456 L874.2 456 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M66.5 609 L59.5 621 L73.5 621 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M93.3 828 L86.3 840 L100.3 840 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+</g>
+<g>
+<rect x="338.1" y="1033" width="560.8" height="182" rx="6" fill="#ffffff" stroke="#d1d5db"/>
+<text x="352.1" y="1058" class="legend-title" fill="#1f2937">Legend</text>
+<path class="extends" d="M352.1 1080 H388.1"/><path d="M400.1 1080 L388.1 1074 L388.1 1086 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<text x="410.1" y="1084" class="legend" fill="#1f2937">extends</text>
+<path class="implements" d="M352.1 1102 H388.1"/><path d="M400.1 1102 L388.1 1096 L388.1 1108 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="410.1" y="1106" class="legend" fill="#1f2937">implements</text>
+<rect x="358.1" y="1116" width="36" height="16" rx="3" fill="#eff6ff"/><rect x="358.1" y="1116" width="36" height="16" rx="3" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="410.1" y="1128" class="legend" fill="#1f2937">interface</text>
+<rect x="358.1" y="1138" width="36" height="16" rx="3" fill="#fef2f2"/><rect x="358.1" y="1138" width="36" height="4" fill="#dc2626"/><rect x="358.1" y="1138" width="36" height="16" rx="3" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<text x="410.1" y="1150" class="legend" fill="#1f2937">abstract class</text>
+<rect x="358.1" y="1160" width="36" height="16" rx="3" fill="#f3f4f6"/><rect x="358.1" y="1160" width="36" height="16" rx="3" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<text x="410.1" y="1172" class="legend" fill="#1f2937">class</text>
+<text x="546.3" y="1084" class="member" fill="#1f2937">+ - # ~</text>
+<text x="624.5" y="1084" class="legend" fill="#1f2937">public, private, protected, package</text>
+<text x="546.3" y="1106" class="member" fill="#dc2626" font-style="italic">m()</text>
+<text x="624.5" y="1106" class="legend" fill="#1f2937">abstract method (italic)</text>
+<text x="546.3" y="1128" class="member" fill="#2563eb">m()</text>
+<text x="624.5" y="1128" class="legend" fill="#1f2937">comes from an interface</text>
+<text x="546.3" y="1150" class="member" fill="#dc2626">m()</text>
+<text x="624.5" y="1150" class="legend" fill="#1f2937">comes from an abstract class</text>
+<text x="546.3" y="1172" class="member" fill="#1f2937" text-decoration="underline">m()</text>
+<text x="624.5" y="1172" class="legend" fill="#1f2937">static (underlined)</text>
+<text x="546.3" y="1194" class="tag" fill="#6b7280">«override»</text>
+<text x="624.5" y="1194" class="legend" fill="#1f2937">overrides an inherited method</text>
+</g>
+</svg>

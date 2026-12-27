@@ -198,8 +198,8 @@ final class LayeredLayout {
     /**
      * Rows: first the "top" boxes (interfaces), then the other boxes (classes) as a pure family tree.
      * <ul>
-     *   <li>Interfaces are above all classes. An interface that extends another interface is one row lower
-     *       than its parent; an interface that nobody extends sits in the last interface row.</li>
+     *   <li>Interfaces are above all classes, as their own tree: all root interfaces share the first row,
+     *       an interface that extends another interface is one row lower than its parent.</li>
      *   <li>A class's row is its depth in the class tree: all root classes share the first class row,
      *       their children the next row, and so on - only "extends" between classes counts.</li>
      * </ul>
@@ -209,21 +209,17 @@ final class LayeredLayout {
         int[] memo = new int[n];
         boolean[] onPath = new boolean[n];
 
+        // depth = how many levels of the same kind are above a box (interfaces among interfaces,
+        // classes among classes), so both parts are drawn as trees growing down from their roots
         Arrays.fill(memo, -1);
         int topRows = 0;
-        int[] height = new int[n];
         for (Node v : real) {
             if (v.onTop) {
-                height[v.index] = heightAmongTop(v, memo, onPath);
-                topRows = Math.max(topRows, height[v.index] + 1);
+                topRows = Math.max(topRows, depthAmongSameKind(v, memo, onPath) + 1);
             }
         }
-
-        Arrays.fill(memo, -1);
         for (Node v : real) {
-            v.layer = v.onTop
-                    ? topRows - 1 - height[v.index]
-                    : topRows + depthAmongClasses(v, memo, onPath);
+            v.layer = depthAmongSameKind(v, memo, onPath) + (v.onTop ? 0 : topRows);
         }
 
         // Safety net for graphs that are not Java inheritance (a parent that is not above its child):
@@ -272,27 +268,8 @@ final class LayeredLayout {
         return memo[v.index] = layer;
     }
 
-    /** How many interface levels are below this interface (0 = nobody extends it). */
-    private int heightAmongTop(Node v, int[] memo, boolean[] onPath) {
-        if (memo[v.index] >= 0) {
-            return memo[v.index];
-        }
-        if (onPath[v.index]) {
-            return 0;
-        }
-        onPath[v.index] = true;
-        int h = 0;
-        for (Edge e : v.downEdges) {
-            if (e.child.onTop) {
-                h = Math.max(h, heightAmongTop(e.child, memo, onPath) + 1);
-            }
-        }
-        onPath[v.index] = false;
-        return memo[v.index] = h;
-    }
-
-    /** How many class levels are above this class (0 = it extends no class of the diagram). */
-    private int depthAmongClasses(Node v, int[] memo, boolean[] onPath) {
+    /** How many levels of the same kind (interface / class) are above this box (0 = a root). */
+    private int depthAmongSameKind(Node v, int[] memo, boolean[] onPath) {
         if (memo[v.index] >= 0) {
             return memo[v.index];
         }
@@ -302,8 +279,8 @@ final class LayeredLayout {
         onPath[v.index] = true;
         int d = 0;
         for (Edge e : v.upEdges) {
-            if (!e.parent.onTop) {
-                d = Math.max(d, depthAmongClasses(e.parent, memo, onPath) + 1);
+            if (e.parent.onTop == v.onTop) {
+                d = Math.max(d, depthAmongSameKind(e.parent, memo, onPath) + 1);
             }
         }
         onPath[v.index] = false;

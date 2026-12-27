@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="625" height="410" viewBox="0 0 625 410" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace">
+<title>Lesson 10 - Interfaces &amp; Abstract Classes</title>
+<defs>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="140%">
+    <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.15"/>
+  </filter>
+</defs>
+<style>
+  .title { font-size: 18px; font-weight: 700; }
+  .stereo { font-size: 11px; }
+  .name { font-size: 14px; font-weight: 700; }
+  .member { font-size: 12.5px; }
+  .tag { font-size: 11px; fill: #6b7280; font-style: normal; }
+  .legend { font-size: 12px; }
+  .legend-title { font-size: 12.5px; font-weight: 700; }
+  .casing { fill: none; stroke: #ffffff; stroke-width: 7; }
+  .extends { fill: none; stroke: #1f2937; stroke-width: 1.6; }
+  .implements { fill: none; stroke: #2563eb; stroke-width: 1.6; stroke-dasharray: 7 5; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="50" class="title" fill="#1f2937">Lesson 10 - Interfaces &amp; Abstract Classes</text>
+<g transform="translate(199.4 0)">
+<g>
+<clipPath id="box0"><rect x="0" y="72" width="226" height="84" rx="6"/></clipPath>
+<rect x="0" y="72" width="226" height="84" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box0)"><rect x="0" y="72" width="226" height="34" fill="#f3f4f6"/></g>
+<line x1="0" y1="106" x2="226" y2="106" stroke="#d1d5db" stroke-width="1"/>
+<rect x="0" y="72" width="226" height="84" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="113" y="94" class="name" fill="#1f2937" text-anchor="middle">PowerBank</text>
+<text x="12" y="126" class="member" fill="#1f2937"><tspan>+updateScreen(value : int)</tspan></text>
+<text x="12" y="144" class="member" fill="#1f2937"><tspan>+start()</tspan></text>
+</g>
+</g>
+<g>
+<rect x="32" y="196" width="560.8" height="182" rx="6" fill="#ffffff" stroke="#d1d5db"/>
+<text x="46" y="221" class="legend-title" fill="#1f2937">Legend</text>
+<path class="extends" d="M46 243 H82"/><path d="M94 243 L82 237 L82 249 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<text x="104" y="247" class="legend" fill="#1f2937">extends</text>
+<path class="implements" d="M46 265 H82"/><path d="M94 265 L82 259 L82 271 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="104" y="269" class="legend" fill="#1f2937">implements</text>
+<rect x="52" y="279" width="36" height="16" rx="3" fill="#eff6ff"/><rect x="52" y="279" width="36" height="16" rx="3" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="104" y="291" class="legend" fill="#1f2937">interface</text>
+<rect x="52" y="301" width="36" height="16" rx="3" fill="#fef2f2"/><rect x="52" y="301" width="36" height="4" fill="#dc2626"/><rect x="52" y="301" width="36" height="16" rx="3" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<text x="104" y="313" class="legend" fill="#1f2937">abstract class</text>
+<rect x="52" y="323" width="36" height="16" rx="3" fill="#f3f4f6"/><rect x="52" y="323" width="36" height="16" rx="3" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<text x="104" y="335" class="legend" fill="#1f2937">class</text>
+<text x="240.2" y="247" class="member" fill="#1f2937">+ - # ~</text>
+<text x="318.4" y="247" class="legend" fill="#1f2937">public, private, protected, package</text>
+<text x="240.2" y="269" class="member" fill="#dc2626" font-style="italic">m()</text>
+<text x="318.4" y="269" class="legend" fill="#1f2937">abstract method (italic)</text>
+<text x="240.2" y="291" class="member" fill="#2563eb">m()</text>
+<text x="318.4" y="291" class="legend" fill="#1f2937">comes from an interface</text>
+<text x="240.2" y="313" class="member" fill="#dc2626">m()</text>
+<text x="318.4" y="313" class="legend" fill="#1f2937">comes from an abstract class</text>
+<text x="240.2" y="335" class="member" fill="#1f2937" text-decoration="underline">m()</text>
+<text x="318.4" y="335" class="legend" fill="#1f2937">static (underlined)</text>
+<text x="240.2" y="357" class="tag" fill="#6b7280">«override»</text>
+<text x="318.4" y="357" class="legend" fill="#1f2937">overrides an inherited method</text>
+</g>
+</svg>

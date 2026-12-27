@@ -1,220 +1,571 @@
-<div dir="rtl">
+# הכנה לבחינה – Java
 
-# תרגיל בית בג׳אווה | יום בגן החיות
+הקובץ מכיל שני תרגילים עצמאיים:
 
-בגן החיות מתכננים יום פעילות. בבוקר מאכילים את כל בעלי החיים, בצהריים מקיימים פעילות שחייה ובערב מקיימים מפגן תעופה.
+1. ממשקים, הורשה, מחלקות אבסטרקטיות ופולימורפיזם.
+2. חריגות וטיפול בשגיאות.
 
-ברווז משתתף בשתי הפעילויות, פינגווין משתתף רק בשחייה ואריה נשאר לנוח אחרי הארוחה. איך נכתוב תוכנית שתדע את מי להזמין לכל פעילות גם כשיצטרפו לגן מינים חדשים?
+מומלץ לפתור לפי הסדר. בסוף התרגיל הראשון יש הרחבה המשלבת את שני הנושאים. אין צורך להשתמש ברשימות דינמיות, במחלקות אנונימיות או ב-Lambda.
 
-**המשימה שלכם** היא לנהל את כל בעלי החיים במערך אחד, לחשב כמה מזון להכין ולהפעיל כל בעל חיים בהתאם ליכולות שלו.
+---
 
-## חלק א | מבנה המחלקות
+# תרגיל 1 – ממשקים (Interfaces)
 
-בתרשים, חץ רציף מצביע על מחלקת האב וחץ מקווקו מצביע על ממשק שהמחלקה מממשת.
+## מערכת לניהול ציוד חכם במחסן – Smart Warehouse
 
-</div>
+**משך מומלץ:** 45–60 דקות.
 
-```mermaid
-classDiagram
-    class Animal {
-        <<abstract>>
-        -String name
-        -int weightKg
-        +getName() String
-        +getWeightKg() int
-        +dailyFoodGrams() int*
-        +feed() void
-    }
-    class Bird {
-        <<abstract>>
-        -int wingspanCm
-        +getWingspanCm() int
-        +dailyFoodGrams() int
-    }
-    class Swimmable {
-        <<interface>>
-        +swim() void
-    }
-    class Flyable {
-        <<interface>>
-        +fly() void
-    }
-    Animal <|-- Bird
-    Animal <|-- Lion
-    Animal <|-- Dolphin
-    Bird <|-- Penguin
-    Bird <|-- Duck
-    Bird <|-- Eagle
-    Swimmable <|.. Dolphin
-    Swimmable <|.. Penguin
-    Swimmable <|.. Duck
-    Flyable <|.. Duck
-    Flyable <|.. Eagle
-```
+במחסן קיימים סוגים שונים של ציוד. חלקם מכניים, חלקם יכולים להתחבר לרשת וחלקם תומכים גם בניטור. עליכם לפתח מערכת שתנהל את הציוד ותפעיל אותו בהתאם ליכולותיו.
 
-<div dir="rtl">
+## חלק א׳ – הממשקים
 
-### 1. מחלקת הבסיס Animal
+צרו שלושה ממשקים בהתאם למפרט הבא.
 
-הגדירו מחלקה אבסטרקטית המייצגת בעל חיים. הבנאי מקבל שם ומשקל בקילוגרמים, בסדר הזה. הגדירו את השדות כפרטיים והוסיפו להם פעולות גישה לקריאה.
+### 1. הממשק `Connectable`
 
-- הגדירו את המתודה האבסטרקטית `public int dailyFoodGrams()`. היא תחזיר את כמות המזון היומית בגרמים.
-- ממשו את המתודה `public void feed()` פעם אחת במחלקה זו. המתודה תקרא ל־`dailyFoodGrams()` ותדפיס שורה אחת עם שם בעל החיים וכמות המזון שלו, למשל `Leo eats 6000 g`.
-
-אין לדרוס את `feed()` במחלקות היורשות. שימו לב שאפשר לקרוא למתודה אבסטרקטית מתוך מתודה שכבר יש לה מימוש.
-
-### 2. מחלקת הביניים Bird
-
-הגדירו מחלקה אבסטרקטית היורשת מ־`Animal`. הוסיפו שדה פרטי בשם `wingspanCm` מסוג `int` המייצג את מוטת הכנפיים בסנטימטרים, ופעולת גישה לקריאה.
-
-הבנאי מקבל שם, משקל ומוטת כנפיים, בסדר הזה. העבירו את השם והמשקל לבנאי של מחלקת האב באמצעות `super`.
-
-ממשו במחלקה זו את `dailyFoodGrams()`. כל עוף מקבל כברירת מחדל 100 גרם מזון לכל קילוגרם ממשקלו.
-
-### 3. סוגי בעלי החיים
-
-ממשו את חמש המחלקות לפי התרשים והטבלה. בכל מחלקה כתבו בנאי שמקבל את אותם פרמטרים כמו הבנאי של מחלקת האב ומעביר אותם אליו.
-
-| מחלקה | בעל חיים | כמות מזון יומית בגרמים |
+| מתודה | סוג | דרישה |
 | --- | --- | --- |
-| `Lion` | אריה | 50 גרם לכל ק״ג |
-| `Dolphin` | דולפין | 60 גרם לכל ק״ג |
-| `Duck` | ברווז | הכמות הרגילה של עוף |
-| `Eagle` | עיט | הכמות הרגילה של עוף |
-| `Penguin` | פינגווין | הכמות הרגילה של עוף ועוד 200 גרם ליום |
+| `void connect(String network)` | abstract | חיבור לרשת |
+| `void status()` | default | הדפסת `Connection status` |
+| `String getStatusMessage()` | private | החזרת המחרוזת `Connection status` |
 
-במחלקה `Penguin` השתמשו ב־`super.dailyFoodGrams()` לחישוב הכמות הבסיסית. במחלקות `Duck` ו־`Eagle` השתמשו במימוש שירשתם ללא דריסה.
+מתודת ברירת המחדל `status()` חייבת להשתמש במתודה הפרטית `getStatusMessage()` כדי לקבל את הטקסט להדפסה.
 
-לדוגמה, פינגווין במשקל 12 ק״ג יקבל 1,200 גרם לפי החישוב של עוף ועוד 200 גרם, ובסך הכול 1,400 גרם. הכמויות בתרגיל נועדו לתרגול בלבד.
+### 2. הממשק `WirelessConnectable`
 
-## חלק ב | ממשקים
+הממשק יורש את `Connectable`.
 
-הגדירו שני ממשקים. בכל ממשק הצהירו על מתודה אחת בלבד.
-
-| ממשק | חתימת המתודה | מי מממש אותו? |
+| מתודה | סוג | דרישה |
 | --- | --- | --- |
-| `Swimmable` | `void swim()` | דולפין, פינגווין וברווז |
-| `Flyable` | `void fly()` | ברווז ועיט |
+| `void connectWireless(String network)` | abstract | חיבור אלחוטי לרשת |
+| `void connect(String network)` | default | קריאה ל-`connectWireless(network)` |
+| `void status()` | default | הפעלת מימוש ברירת המחדל של ממשק האב ולאחר מכן הדפסת `Wireless connection` |
 
-ממשו את המתודות כ־`public` במחלקות המתאימות. כל קריאה תדפיס שורה אחת לפי הדוגמאות הבאות. השתמשו בשם ובמוטת הכנפיים של האובייקט בפועל.
+אין לשכפל את המימוש של `status()` מממשק האב. השתמשו במימוש הקיים.
 
-</div>
+### 3. הממשק `Monitorable`
+
+| מתודה | סוג | דרישה |
+| --- | --- | --- |
+| `int getSignalStrength()` | abstract | החזרת עוצמת האות, בין 0 ל-100 |
+| `void status()` | default | הדפסת עוצמת האות באמצעות `getSignalStrength()` |
+
+דוגמת פלט עבור עוצמת אות 80:
 
 ```text
-Coral dives underwater
-Pip swims under the ice
-Sunny paddles on the water
-Sunny flies low (80 cm)
-Sky soars high (190 cm)
+Signal strength: 80%
 ```
 
-<div dir="rtl">
+---
 
-## חלק ג | ניהול יום הפעילות
+## חלק ב׳ – המחלקות
 
-צרו מחלקה בשם `Zoo` ובה המתודה `main` ושלוש המתודות הסטטיות הבאות.
+### המחלקה האבסטרקטית `Equipment`
 
-</div>
+| משתנה מופע | טיפוס |
+| --- | --- |
+| `id` | `int` |
+| `name` | `String` |
 
-```java
-public static int feedAll(Animal[] animals)
-public static void startSwimming(Swimmable[] swimmers)
-public static void startFlying(Flyable[] flyers)
-```
+- כתבו בנאי המקבל מזהה ושם.
+- כל משתני המופע יהיו פרטיים.
+- הוסיפו getters.
+- הגדירו מתודה אבסטרקטית `public abstract void work()`.
+- הגדירו מתודה רגילה `public void status()` שמדפיסה מזהה ושם.
 
-<div dir="rtl">
-
-1. המתודה `feedAll` תפעיל את `feed()` על כל בעל חיים ותחזיר את סך המזון היומי בגרמים. את הסכום הדפיסו ב־`main`.
-2. המתודה `startSwimming` תפעיל את `swim()` על כל משתתף במערך שקיבלה.
-3. המתודה `startFlying` תפעיל את `fly()` על כל משתתף במערך שקיבלה.
-
-שלוש המתודות יעבדו לפי סדר האיברים במערך. הדפיסו את כותרות הפעילויות ב־`main`.
-
-### נתוני ההרצה
-
-העתיקו את המערך הבא לתוך `main`. אפשר להניח שכל הנתונים תקינים ושאין במערך ערכי `null`.
-
-</div>
-
-```java
-Animal[] animals = {
-    new Lion("Leo", 120),
-    new Duck("Sunny", 2, 80),
-    new Penguin("Pip", 12, 70),
-    new Eagle("Sky", 5, 190),
-    new Dolphin("Coral", 150),
-    new Duck("Rio", 3, 95)
-};
-```
-
-<div dir="rtl">
-
-### בניית קבוצות הפעילות
-
-לאחר ההאכלה, בנו מתוך `animals` שני מערכים בגודל מדויק, אחד מסוג `Swimmable[]` ואחד מסוג `Flyable[]`.
-
-1. עברו על המערך המקורי וספרו כמה בעלי חיים מתאימים לכל פעילות באמצעות `instanceof`.
-2. צרו את שני המערכים לפי התוצאות שקיבלתם.
-3. עברו שוב על המערך המקורי והכניסו לכל מערך את ההפניות לאובייקטים המתאימים. בצעו המרה לממשק המתאים לאחר הבדיקה. שמרו על הסדר המקורי.
-4. הפעילו את שתי הפעילויות באמצעות המתודות שכתבתם.
-
-**שימו לב** שכל ברווז צריך להופיע בשתי הקבוצות. חשבו מה יקרה אם תשתמשו ב־`else if` בבדיקה השנייה.
-
-אין ליצור עותקים של בעלי החיים, לקבוע מראש את מספר המשתתפים או לבדוק שמות של מחלקות ספציפיות כמו `Duck`. בדיקות ההתאמה לפעילות יתבצעו לפי הממשקים בלבד.
-
-## פלט צפוי
-
-</div>
+דוגמה:
 
 ```text
-=== Feeding ===
-Leo eats 6000 g
-Sunny eats 200 g
-Pip eats 1400 g
-Sky eats 500 g
-Coral eats 9000 g
-Rio eats 300 g
-Total food: 17400 g
-
-=== Swimming ===
-Sunny paddles on the water
-Pip swims under the ice
-Coral dives underwater
-Rio paddles on the water
-
-=== Flying ===
-Sunny flies low (80 cm)
-Sky soars high (190 cm)
-Rio flies low (95 cm)
+Equipment: 103 - Wireless robot
 ```
 
-<div dir="rtl">
+### מחלקות קונקרטיות
 
-## בדיקה עצמית
+צרו את ארבע המחלקות הבאות. הקפידו בדיוק על קשרי ההורשה והמימוש המפורטים בטבלה.
 
-שנו רק את נתוני המערך ב־`main` ובדקו את התוצאות. בסיום החזירו את המערך המקורי.
+| מחלקה | יורשת | מממשת |
+| --- | --- | --- |
+| `ManualCart` | `Equipment` | — |
+| `WiredScanner` | `Equipment` | `Connectable` |
+| `WirelessRobot` | `Equipment` | `WirelessConnectable`, `Monitorable` |
+| `ControlStation` | — | `WirelessConnectable`, `Monitorable` |
 
-| שינוי ביחס למערך המקורי | סך המזון בגרמים | שוחים | מעופפים |
-| --- | ---: | ---: | ---: |
-| ללא שינוי | 17,400 | 4 | 3 |
-| הוספת `new Duck("Max", 2, 85)` | 17,600 | 5 | 4 |
-| השארת האריה בלבד | 6,000 | 0 | 0 |
-| מערך ריק | 0 | 0 | 0 |
+שלוש המחלקות שיורשות מ-`Equipment` יקבלו בבנאי את המזהה והשם, ויממשו את `work()` באמצעות הדפסת הודעה מתאימה:
 
-גם כאשר אין משתתפים בפעילות, הכותרת שלה תודפס והתוכנית תמשיך לרוץ כרגיל.
+| מחלקה | פלט של `work()` |
+| --- | --- |
+| `ManualCart` | `Moving boxes manually` |
+| `WiredScanner` | `Scanning inventory` |
+| `WirelessRobot` | `Moving boxes automatically` |
 
-## שאלות הבנה
+**דרישות נוספות:**
 
-ענו בקצרה בהערה בסוף הקובץ `Zoo.java`.
+- `WiredScanner`: בעת חיבור לרשת תדפיס `Wired: WarehouseNet` (כאשר WarehouseNet הוא שם הרשת שנשלח למתודה).
+- `WirelessRobot`: בבנאי תקבל גם את עוצמת האות. בעת חיבור אלחוטי תדפיס `Wireless robot: connected to WarehouseNet`.
+- `ControlStation`: בבנאי תקבל את עוצמת האות בלבד. בעת חיבור אלחוטי תדפיס `Control station: connected to WarehouseNet`.
+- בשתי המחלקות שמממשות את `WirelessConnectable`, אל תדרסו את `connect()`. השתמשו במימוש ברירת המחדל של הממשק.
+- בשתי המחלקות שמממשות את `Monitorable`, ערך עוצמת האות יישמר במשתנה מופע פרטי. הניחו שהערך שנשלח לבנאי תקין.
 
-1. כאשר מפעילים את `feed()` על פינגווין, באיזו מחלקה מוגדרת המתודה הזו ואילו מימושים של `dailyFoodGrams()` משתתפים בחישוב?
-2. מדוע אפשר להגדיר את `Bird` כאבסטרקטית גם אחרי שמימשנו בה את המתודה האבסטרקטית שירשה?
-3. נתונה ההשמה `Animal a = new Duck("Sunny", 2, 80);` האם הקריאה `a.fly()` תעבור קומפילציה? הסבירו כיצד אפשר להפעיל את המתודה בצורה בטוחה באמצעות הממשק.
-4. מה הייתה הבעיה במבנה התוכנית אילו המחלקה `Bird` הייתה מממשת את `Flyable`?
-5. 
+### אתגר – התנגשות בין מתודות בעלות מימוש
 
-- השתמשו ב־`@Override` בכל דריסה של מתודה ובכל מימוש של מתודת ממשק.
-- השתמשו במערכים ובלולאות רגילות או בלולאות `for-each`.
-- אין צורך בקלט מהמשתמש. אין להשתמש במחלקות אנונימיות, בביטויי למבדה או באוספים.
+1. בדקו האם `WirelessRobot` מתקמפלת בלי להגדיר בתוכה את `status()`.
+2. בדקו האם `ControlStation` מתקמפלת בלי להגדיר בתוכה את `status()`.
+3. ב-`ControlStation`, פתרו את הבעיה כך שקריאה ל-`status()` תפעיל את מימושי ברירת המחדל של שני הממשקים שהיא מממשת, בסדר הבא: `WirelessConnectable` ואז `Monitorable`.
 
-</div>
+אין להעתיק את שורות ההדפסה מתוך הממשקים אל המחלקה.
+
+---
+
+## חלק ג׳ – המחלקה `WarehouseProgram`
+
+במתודה `start()` צרו את ארבעת האובייקטים הבאים:
+
+| אובייקט | מזהה | שם | עוצמת אות |
+| --- | ---: | --- | ---: |
+| `ManualCart` | 101 | Manual cart | — |
+| `WiredScanner` | 102 | Wired scanner | — |
+| `WirelessRobot` | 103 | Wireless robot | 75 |
+| `ControlStation` | — | — | 90 |
+
+השתמשו בדיוק באותם אובייקטים בכל המערכים הבאים, בלי ליצור עותקים חדשים.
+
+### משימה 1 – פולימורפיזם באמצעות מחלקת אב
+
+צרו מערך מסוג `Equipment[]` המכיל את כל האובייקטים שניתן להכניס אליו.
+
+עברו עליו בלולאה אחת וקראו ל-`status()` ול-`work()` של כל איבר.
+
+### משימה 2 – פולימורפיזם באמצעות ממשק
+
+צרו מערך מסוג `Connectable[]` המכיל את כל האובייקטים שיכולים להתחבר לרשת.
+
+עברו על המערך בלולאה וקראו עבור כל איבר ל-`connect("WarehouseNet")` ולאחר מכן ל-`status()`.
+
+החיבור חייב להתבצע ללא בדיקת סוג האובייקט, ללא המרה וללא תנאי נפרד לכל מחלקה.
+
+### משימה 3 – בדיקת יכולות
+
+עברו שוב על מערך ה-`Connectable[]`. עבור איברים המממשים גם את `Monitorable`:
+
+- השתמשו ב-`instanceof`.
+- בצעו המרה מתאימה.
+- הדפיסו את עוצמת האות.
+
+### משימה 4 – חישוב ממוצע
+
+צרו מערך מסוג `Monitorable[]` ובו כל האובייקטים המתאימים.
+
+כתבו מתודה המקבלת מערך כזה ומחזירה את ממוצע עוצמות האות מסוג `double`. אפשר להניח שהמערך אינו ריק.
+
+```java
+public double averageSignal(Monitorable[] items)
+```
+
+בדקו שהמתודה מחזירה 82.5 עבור האובייקטים שנוצרו.
+
+---
+
+## חלק ד׳ – שאלות הכנה לבחינה
+
+ענו ללא הרצת הקוד, לאחר שמימשתם את המערכת.
+
+### שאלה 1 – טיפוס המשתנה לעומת טיפוס האובייקט
+
+נתונות ההכרזות הבאות:
+
+```java
+WirelessRobot robot = new WirelessRobot(103, "Wireless robot", 75);
+Equipment e = robot;
+Connectable c = robot;
+WirelessConnectable w = robot;
+Monitorable m = robot;
+```
+
+קבעו עבור כל שורה בנפרד האם היא מתקמפלת. אם כן, ציינו איזו מתודה נקראת ומה יהיה הפלט (או הערך המוחזר).
+
+```java
+e.work();
+e.status();
+c.status();
+m.status();
+c.connect("WarehouseNet");
+w.connectWireless("WarehouseNet");
+m.getSignalStrength();
+c.work();
+e.connect("WarehouseNet");
+c.connectWireless("WarehouseNet");
+((WirelessConnectable) c).connectWireless("WarehouseNet");
+((Monitorable) e).getSignalStrength();
+```
+
+### שאלה 2 – המרות
+
+נתון הקוד:
+
+```java
+Connectable c = new WiredScanner(102, "Wired scanner");
+Monitorable m = (Monitorable) c;
+System.out.println(m.getSignalStrength());
+```
+
+- האם הקוד מתקמפל?
+- מה יקרה בזמן הריצה?
+- כיצד אפשר למנוע את הבעיה באמצעות `instanceof`?
+
+### שאלה 3 – מימושי ברירת מחדל
+
+- מה יהיה הפלט של הקריאה `robot.status()` כאשר robot הוא מסוג `WirelessRobot`? הסבירו מדוע.
+- מה יהיה הפלט של הקריאה `new ControlStation(90).status()` לאחר שפתרתם את ההתנגשות במימושים?
+- האם טיפוס המשתנה יכול לשנות את בחירת המימוש בזמן ריצה?
+- האם אפשר לקרוא ל-`getStatusMessage()` ישירות מתוך `WiredScanner`? מדוע?
+- האם ממשק יכול לרשת יותר מממשק אחד? האם מחלקה יכולה לרשת יותר ממחלקה אחת?
+- האם מחלקה אבסטרקטית שמממשת ממשק חייבת לממש את כל המתודות האבסטרקטיות שלו?
+
+### שאלה 4 – משתני מופע בממשקים
+
+נתון הממשק:
+
+```java
+public interface Counter {
+    int value = 0;
+    int[] values = {0};
+}
+```
+
+נניח ששתי מחלקות שונות מממשות את הממשק.
+
+- האם אפשר לבצע `Counter.value++`?
+- האם אפשר לבצע `Counter.values[0]++`?
+- האם שינוי האיבר במערך ישפיע על כל האובייקטים שמשתמשים במערך הזה, או רק על האובייקט שביצע את השינוי?
+- האם נכון לשמור בממשק מידע שצריך להיות נפרד לכל אובייקט? הסבירו.
+
+---
+
+## חלק ה׳ – הרחבת רשות: שילוב ממשקים וחריגות
+
+חזרו לכאן לאחר פתרון תרגיל 2.
+
+צרו חריגה מסוג `InvalidNetworkException` היורשת מ-`Exception`.
+
+עדכנו את החוזה של `Connectable` ואת המתודות הרלוונטיות ב-`WirelessConnectable` ובמחלקות המממשות, כך שניסיון להתחבר לרשת שערכה `null`, ריקה או מכילה רק רווחים יזרוק את החריגה במקום להדפיס הודעת הצלחה.
+
+- גם קריאה ישירה ל-`connectWireless()` עם קלט לא תקין צריכה לזרוק את החריגה.
+- אין לתפוס את החריגה במחלקות הציוד או בממשקים.
+- עדכנו את הלולאה במשימה 2 כך שתטפל בחריגה עבור כל איבר בנפרד, תדפיס את הודעת השגיאה ותמשיך לאיבר הבא.
+- באמצעות `finally`, הדפיסו `Connection attempt finished` לאחר כל ניסיון חיבור.
+- בדקו את הלולאה פעם עם שם רשת תקין ופעם עם מחרוזת ריקה.
+
+**שאלת חשיבה:** מדוע צריך לשנות את חתימות המתודות בממשק במקרה של Checked Exception? האם הדבר היה נדרש אילו החריגה ירשה מ-`RuntimeException`?
+
+---
+
+# תרגיל 2 – חריגות (Exceptions)
+
+## מערכת להשאלת משחקים – Game Library
+
+**משך מומלץ:** 45–60 דקות.
+
+בתרגיל זה תממשו מערכת שבה משתמש יכול לשאול משחקים, להחזיר אותם ולצפות במלאי הקיים. המערכת צריכה להתמודד עם קלט שגוי ופעולות לא חוקיות באמצעות חריגות, מבלי שהתוכנית תקרוס.
+
+התרגיל משלב מחלקות, מערך אובייקטים, לולאות, מחרוזות, פונקציות וטיפול בחריגות.
+
+---
+
+## חלק א׳ – המחלקה `Game`
+
+צרו מחלקה המייצגת משחק בספרייה.
+
+| משתנה מופע | טיפוס | תיאור |
+| --- | --- | --- |
+| `id` | `int` | מזהה ייחודי של המשחק |
+| `name` | `String` | שם המשחק |
+| `totalCopies` | `int` | מספר העותקים הכולל |
+| `availableCopies` | `int` | מספר העותקים הזמינים כרגע |
+
+### דרישות
+
+- כל משתני המופע יהיו פרטיים.
+- כתבו בנאי המקבל מזהה, שם ומספר עותקים כולל. בתחילת התוכנית כל העותקים זמינים. הניחו שהנתונים שמועברים לבנאי תקינים.
+- הוסיפו את ה-getters הנחוצים.
+- ממשו את `toString()` כך שתחזיר מחרוזת בפורמט הבא:
+
+```text
+101 | Minecraft | Available: 3/3
+```
+
+### פעולות
+
+ממשו את המתודות:
+
+```java
+public void borrow(int amount) throws GameStockException
+public void returnCopies(int amount) throws GameStockException
+```
+
+- בהשאלה, הפחיתו את כמות העותקים הזמינים בהתאם לכמות המבוקשת.
+- בהחזרה, הגדילו את כמות העותקים הזמינים בהתאם לכמות המבוקשת.
+- אם הכמות קטנה מ-1, זרקו `InvalidAmountException`.
+- אם אין מספיק עותקים זמינים להשאלה, זרקו `GameStockException`.
+- אם החזרה תגרום לכך שכמות העותקים הזמינים תהיה גדולה מכמות העותקים הכוללת, זרקו `GameStockException`.
+
+**שימו לב:** אם פעולה נכשלת, מצב המשחק חייב להישאר בדיוק כפי שהיה לפניה.
+
+---
+
+## חלק ב׳ – יצירת חריגות משלכם
+
+צרו שלוש מחלקות חריגה, כל אחת בקובץ נפרד.
+
+| שם החריגה | מחלקת האב | מתי נזרקת? |
+| --- | --- | --- |
+| `InvalidAmountException` | `RuntimeException` | כמות העותקים אינה חיובית |
+| `GameNotFoundException` | `RuntimeException` | לא קיים משחק עם המזהה המבוקש |
+| `GameStockException` | `Exception` | השאלה או החזרה אינן אפשריות בגלל מצב המלאי |
+
+לכל מחלקה יהיה בנאי המקבל הודעת שגיאה מסוג `String` ומעביר אותה לבנאי של מחלקת האב.
+
+השתמשו בהודעות שגיאה משמעותיות. לדוגמה:
+
+```text
+Amount must be positive.
+Game 999 was not found.
+Not enough available copies.
+Cannot return more copies than were borrowed.
+```
+
+חשבו: אילו מהחריגות מחייבות את המתודה הקוראת לטפל בהן או להצהיר עליהן? מדוע?
+
+---
+
+## חלק ג׳ – המחלקה `GameLibrary`
+
+המחלקה תנהל מערך של אובייקטים מסוג `Game`.
+
+אתחלו את המערך בבנאי עם המשחקים הבאים:
+
+| ID | Name | Total copies |
+| ---: | --- | ---: |
+| 101 | Minecraft | 3 |
+| 102 | Rocket League | 2 |
+| 103 | Stardew Valley | 1 |
+| 104 | Terraria | 4 |
+
+ממשו את המתודות הבאות:
+
+```java
+public Game findGame(int id)
+public void borrowGame(int id, int amount) throws GameStockException
+public void returnGame(int id, int amount) throws GameStockException
+public void printGames()
+```
+
+### דרישות
+
+1. `findGame` מחפשת משחק במערך לפי המזהה שלו (לא לפי האינדקס במערך). אם המשחק אינו קיים, המתודה זורקת `GameNotFoundException`.
+2. `borrowGame` מאתרת את המשחק וקוראת למתודת `borrow` שלו.
+3. `returnGame` מאתרת את המשחק וקוראת למתודת `returnCopies` שלו.
+4. `printGames` מדפיסה את כל המשחקים ואת מצב המלאי שלהם.
+
+אין לתפוס את החריגות במחלקה זו. יש לאפשר להן לעבור אל המתודה שקראה לה.
+
+---
+
+## חלק ד׳ – המחלקה `GameLibraryProgram`
+
+כתבו מתודת `start()` שיוצרת אובייקט מסוג `GameLibrary` ומנהלת את האינטראקציה עם המשתמש באמצעות `Scanner`.
+
+הציגו תפריט בלולאה:
+
+```text
+1. Show all games
+2. Borrow a game
+3. Return a game
+0. Exit
+```
+
+- בחירה ב-1 תציג את כל המשחקים.
+- בחירה ב-2 או ב-3 תבקש מהמשתמש מזהה משחק ולאחר מכן את כמות העותקים.
+- בחירה ב-0 תסיים את התוכנית.
+- מספר אחר בתפריט יגרום להצגת הודעה מתאימה וחזרה לתפריט.
+
+### טיפול בחריגות
+
+קראו את הקלט באמצעות `scanner.nextLine()` והמירו את המחרוזות למספרים באמצעות `Integer.valueOf()` או `Integer.parseInt()`.
+
+השתמשו ב-`try` ובמספר בלוקי `catch` כדי לטפל בחריגות:
+
+- `NumberFormatException`
+- `InvalidAmountException`
+- `GameNotFoundException`
+- `GameStockException`
+
+בכל מקרה של חריגה, הדפיסו הודעת שגיאה מתאימה. עבור החריגות שיצרתם, השתמשו ב-`getMessage()`.
+
+לאחר כל ניסיון להשאיל או להחזיר משחק (בין אם הצליח ובין אם נכשל, כולל קלט לא מספרי במהלך הפעולה), יש להדפיס באמצעות `finally`:
+
+```text
+Transaction finished.
+```
+
+לאחר שגיאה, התוכנית תמשיך להציג את התפריט ולקבל קלט חדש.
+
+### דוגמת הרצה
+
+```text
+1. Show all games
+2. Borrow a game
+3. Return a game
+0. Exit
+> 2
+Game ID: 101
+Amount: 2
+Game borrowed successfully.
+Transaction finished.
+
+> 2
+Game ID: 101
+Amount: 2
+Error: Not enough available copies.
+Transaction finished.
+
+> 3
+Game ID: 101
+Amount: 1
+Game returned successfully.
+Transaction finished.
+
+> 1
+101 | Minecraft | Available: 2/3
+102 | Rocket League | Available: 2/2
+103 | Stardew Valley | Available: 1/1
+104 | Terraria | Available: 4/4
+
+> 0
+Goodbye!
+```
+
+בדוגמה זו התפריט החוזר הושמט לקיצור.
+
+---
+
+## חלק ה׳ – בדיקות
+
+הריצו כל אחד מהמקרים הבאים ובדקו שהתוכנית לא קורסת. עבור כל שורה בטבלה, התחילו מהמצב ההתחלתי של המערכת.
+
+| פעולה | מזהה | כמות | מה צפוי? |
+| --- | ---: | --- | --- |
+| השאלה | 101 | 2 | הצלחה; נותר עותק אחד |
+| השאלה | 102 | 3 | `GameStockException` |
+| השאלה | 999 | 1 | `GameNotFoundException` |
+| השאלה | 101 | 0 | `InvalidAmountException` |
+| השאלה | 101 | -2 | `InvalidAmountException` |
+| השאלה | 101 | abc | `NumberFormatException` |
+| החזרה | 103 | 1 | `GameStockException` |
+
+בדקו גם:
+
+- השאלת כל העותקים של משחק ולאחר מכן ניסיון להשאיל עותק נוסף.
+- השאלה ולאחר מכן החזרה של אותה כמות.
+- הזנת טקסט במקום בחירה מספרית בתפריט.
+- הזנת מזהה משחק שאינו מספר.
+- לאחר פעולה שנכשלה, הציגו את המלאי ובדקו שלא השתנה.
+
+---
+
+## חלק ו׳ – שאלות הכנה לבחינה
+
+פתרו את השאלות הבאות ללא הרצת הקוד.
+
+### שאלה 1 – סדר ביצוע
+
+מה יהיה הפלט בכל אחת משלוש הקריאות?
+
+```java
+public static void test(String input) {
+    try {
+        System.out.println("A");
+        int number = Integer.valueOf(input);
+        System.out.println("B");
+        int result = 20 / number;
+        System.out.println("C " + result);
+    } catch (NumberFormatException e) {
+        System.out.println("X");
+    } catch (ArithmeticException e) {
+        System.out.println("Y");
+    } finally {
+        System.out.println("Z");
+    }
+    System.out.println("END");
+}
+```
+
+נתחו את הקריאות הבאות בנפרד:
+
+```java
+test("abc");
+test("0");
+test("5");
+```
+
+### שאלה 2 – מעבר חריגות בין מתודות
+
+הניחו שמחלקת החריגה `GameStockException` ממומשת כפי שנדרש בתרגיל.
+
+```java
+public static void run() {
+    try {
+        System.out.println("A");
+        checkStock();
+        System.out.println("B");
+    } catch (GameStockException e) {
+        System.out.println("C");
+    } finally {
+        System.out.println("D");
+    }
+    System.out.println("E");
+}
+
+public static void checkStock() throws GameStockException {
+    System.out.println("F");
+    throw new GameStockException("No copies available");
+}
+```
+
+- מה יהיה הפלט של הקריאה ל-`run()`?
+- מה יקרה אם נסיר את `throws GameStockException` מהחתימה של `checkStock()` בלבד?
+- מה יקרה אם נסיר רק את בלוק ה-`catch` ממתודת `run()`, מבלי לשנות את חתימתה?
+
+### שאלה 3 – סדר בלוקי catch
+
+האם הקוד הבא יתקמפל? הסבירו ותקנו במידת הצורך.
+
+```java
+try {
+    int number = Integer.valueOf("abc");
+} catch (Exception e) {
+    System.out.println("Error");
+} catch (NumberFormatException e) {
+    System.out.println("Invalid number");
+}
+```
+
+### שאלה 4 – שאלות פתוחות
+
+1. מה ההבדל בין `throw` לבין `throws`?
+2. מה ההבדל בין Checked Exception לבין Unchecked Exception?
+3. מה יקרה כאשר נזרקת חריגה ואין בלוק `catch` מתאים במתודה הנוכחית?
+4. האם `finally` מתבצע גם כאשר לא נזרקה חריגה?
+5. מדוע בתרגיל אנחנו זורקים חריגות במחלקות הלוגיקה ותופסים אותן במחלקה שמנהלת את הקלט מהמשתמש?
+6. האם ניתן להשתמש ב-`try` וב-`finally` ללא `catch`? מה יקרה אם תיזרק חריגה שאינה מטופלת?
+
+---
+
+## דגשים
+
+- אין להשתמש ב-`catch (Exception e)` כתחליף לטיפול בחריגות הספציפיות.
+- אין לתפוס חריגה באמצעות `catch` ריק.
+- אין להשתמש ברשימות דינמיות, ב-Streams או ב-Lambda. השתמשו במערך רגיל.
+- אין לבצע בדיקות מלאי או לעדכן את משתני המופע ישירות מתוך מחלקת התפריט.
+- יש להקפיד על שמות משמעותיים, הזחות וחלוקת אחריות בין המחלקות.
+
+**בהצלחה בבחינה!**

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1156" height="924" viewBox="0 0 1156 924" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace">
+<svg xmlns="http://www.w3.org/2000/svg" width="967" height="652" viewBox="0 0 967 652" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace">
 <title>Lesson 10 - Interfaces &amp; Abstract Classes</title>
 <defs>
   <filter id="shadow" x="-10%" y="-10%" width="120%" height="140%">
@@ -21,42 +21,42 @@
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="32" y="50" class="title" fill="#1f2937">Lesson 10 - Interfaces &amp; Abstract Classes</text>
 <g transform="translate(32 0)">
-<path class="casing" d="M193.6 302 L193.6 362.5 Q193.6 362.5 193.6 362.5 L94.7 362.5 Q88.7 362.5 88.7 368.5 L88.7 402"/>
-<path class="casing" d="M193.6 302 L193.6 362.5 Q193.6 362.5 193.6 362.5 L303.7 362.5 Q309.7 362.5 309.7 368.5 L309.7 402"/>
-<path class="extends" d="M193.6 302 L193.6 362.5 Q193.6 362.5 193.6 362.5 L94.7 362.5 Q88.7 362.5 88.7 368.5 L88.7 402"/>
-<path class="extends" d="M193.6 302 L193.6 362.5 Q193.6 362.5 193.6 362.5 L303.7 362.5 Q309.7 362.5 309.7 368.5 L309.7 402"/>
-<path class="casing" d="M60 169 L60 402"/>
-<path class="implements" d="M60 169 L60 402"/>
-<path class="casing" d="M829.7 467 L829.7 527.5 Q829.7 527.5 829.7 527.5 L691.2 527.5 Q685.2 527.5 685.2 533.5 L685.2 567"/>
-<path class="casing" d="M829.7 467 L829.7 527.5 Q829.7 527.5 829.7 527.5 L966.2 527.5 Q972.2 527.5 972.2 533.5 L972.2 567"/>
-<path class="extends" d="M829.7 467 L829.7 527.5 Q829.7 527.5 829.7 527.5 L691.2 527.5 Q685.2 527.5 685.2 533.5 L685.2 567"/>
-<path class="extends" d="M829.7 467 L829.7 527.5 Q829.7 527.5 829.7 527.5 L966.2 527.5 Q972.2 527.5 972.2 533.5 L972.2 567"/>
-<path class="casing" d="M683 334 L683 373.5 Q683 373.5 683 373.5 L797 373.5 Q803 373.5 803 379.5 L803 402"/>
-<path class="casing" d="M683 334 L683 402"/>
-<path class="extends" d="M683 334 L683 373.5 Q683 373.5 683 373.5 L797 373.5 Q803 373.5 803 379.5 L803 402"/>
-<path class="extends" d="M683 334 L683 402"/>
-<path class="casing" d="M657.5 169 L657.5 186 Q657.5 192 663.5 192 L783 192 Q789 192 789 198 L789 356.5 Q789 362.5 795 362.5 L812.3 362.5 Q818.3 362.5 818.3 368.5 L818.3 402"/>
-<path class="implements" d="M657.5 169 L657.5 186 Q657.5 192 663.5 192 L783 192 Q789 192 789 198 L789 356.5 Q789 362.5 795 362.5 L812.3 362.5 Q818.3 362.5 818.3 368.5 L818.3 402"/>
-<path class="casing" d="M167.2 499 L167.2 567"/>
-<path class="extends" d="M167.2 499 L167.2 567"/>
-<path class="casing" d="M575.5 169 L575.5 197 Q575.5 203 569.5 203 L460.2 203 Q454.2 203 454.2 209 L454.2 532.5 Q454.2 538.5 448.2 538.5 L268.9 538.5 Q262.9 538.5 262.9 544.5 L262.9 567"/>
-<path class="implements" d="M575.5 169 L575.5 197 Q575.5 203 569.5 203 L460.2 203 Q454.2 203 454.2 209 L454.2 532.5 Q454.2 538.5 448.2 538.5 L268.9 538.5 Q262.9 538.5 262.9 544.5 L262.9 567"/>
-<path class="casing" d="M418.2 137 L418.2 521.5 Q418.2 527.5 412.2 527.5 L250.9 527.5 Q244.9 527.5 244.9 533.5 L244.9 567"/>
-<path class="implements" d="M418.2 137 L418.2 521.5 Q418.2 527.5 412.2 527.5 L250.9 527.5 Q244.9 527.5 244.9 533.5 L244.9 567"/>
-<path class="casing" d="M557.5 169 L557.5 186 Q557.5 192 551.5 192 L442.2 192 Q436.2 192 436.2 198 L436.2 356.5 Q436.2 362.5 430.2 362.5 L390.2 362.5 Q384.2 362.5 384.2 368.5 L384.2 402"/>
-<path class="implements" d="M557.5 169 L557.5 186 Q557.5 192 551.5 192 L442.2 192 Q436.2 192 436.2 198 L436.2 356.5 Q436.2 362.5 430.2 362.5 L390.2 362.5 Q384.2 362.5 384.2 368.5 L384.2 402"/>
-<path class="casing" d="M389.5 137 L389.5 186 Q389.5 192 383.5 192 L366 192 Q360 192 360 198 L360 402"/>
-<path class="implements" d="M389.5 137 L389.5 186 Q389.5 192 383.5 192 L366 192 Q360 192 360 198 L360 402"/>
-<path class="casing" d="M489.5 137 L489.5 208 Q489.5 214 495.5 214 L605 214 Q611 214 611 220 L611 237"/>
-<path class="implements" d="M489.5 137 L489.5 208 Q489.5 214 495.5 214 L605 214 Q611 214 611 220 L611 237"/>
+<path class="casing" d="M193.6 302 L193.6 336 Q193.6 336 193.6 336 L94.8 336 Q88.8 336 88.8 342 L88.8 370"/>
+<path class="casing" d="M193.6 302 L193.6 336 Q193.6 336 193.6 336 L303.8 336 Q309.8 336 309.8 342 L309.8 370"/>
+<path class="extends" d="M193.6 302 L193.6 336 Q193.6 336 193.6 336 L94.8 336 Q88.8 336 88.8 342 L88.8 370"/>
+<path class="extends" d="M193.6 302 L193.6 336 Q193.6 336 193.6 336 L303.8 336 Q309.8 336 309.8 342 L309.8 370"/>
+<path class="casing" d="M60 169 L60 370"/>
+<path class="implements" d="M60 169 L60 370"/>
+<path class="casing" d="M710.8 435 L710.8 495.5 Q710.8 495.5 710.8 495.5 L607.5 495.5 Q601.5 495.5 601.5 501.5 L601.5 535"/>
+<path class="casing" d="M710.8 435 L710.8 495.5 Q710.8 495.5 710.8 495.5 L812.5 495.5 Q818.5 495.5 818.5 501.5 L818.5 535"/>
+<path class="extends" d="M710.8 435 L710.8 495.5 Q710.8 495.5 710.8 495.5 L607.5 495.5 Q601.5 495.5 601.5 501.5 L601.5 535"/>
+<path class="extends" d="M710.8 435 L710.8 495.5 Q710.8 495.5 710.8 495.5 L812.5 495.5 Q818.5 495.5 818.5 501.5 L818.5 535"/>
+<path class="casing" d="M600.5 302 L600.5 336 Q600.5 336 600.5 336 L664.5 336 Q670.5 336 670.5 342 L670.5 370"/>
+<path class="casing" d="M600.5 302 L600.5 336 Q600.5 336 600.5 336 L544.3 336 Q538.3 336 538.3 342 L538.3 370"/>
+<path class="extends" d="M600.5 302 L600.5 336 Q600.5 336 600.5 336 L664.5 336 Q670.5 336 670.5 342 L670.5 370"/>
+<path class="extends" d="M600.5 302 L600.5 336 Q600.5 336 600.5 336 L544.3 336 Q538.3 336 538.3 342 L538.3 370"/>
+<path class="casing" d="M623.5 169 L623.5 186 Q623.5 192 629.5 192 L678.5 192 Q684.5 192 684.5 198 L684.5 330 Q684.5 336 690.5 336 L700.7 336 Q706.7 336 706.7 342 L706.7 370"/>
+<path class="implements" d="M623.5 169 L623.5 186 Q623.5 192 629.5 192 L678.5 192 Q684.5 192 684.5 198 L684.5 330 Q684.5 336 690.5 336 L700.7 336 Q706.7 336 706.7 342 L706.7 370"/>
+<path class="casing" d="M167.3 467 L167.3 535"/>
+<path class="extends" d="M167.3 467 L167.3 535"/>
+<path class="casing" d="M541.5 169 L541.5 197 Q541.5 203 535.5 203 L460.3 203 Q454.3 203 454.3 209 L454.3 500.5 Q454.3 506.5 448.3 506.5 L268.9 506.5 Q262.9 506.5 262.9 512.5 L262.9 535"/>
+<path class="implements" d="M541.5 169 L541.5 197 Q541.5 203 535.5 203 L460.3 203 Q454.3 203 454.3 209 L454.3 500.5 Q454.3 506.5 448.3 506.5 L268.9 506.5 Q262.9 506.5 262.9 512.5 L262.9 535"/>
+<path class="casing" d="M418.3 137 L418.3 489.5 Q418.3 495.5 412.3 495.5 L250.9 495.5 Q244.9 495.5 244.9 501.5 L244.9 535"/>
+<path class="implements" d="M418.3 137 L418.3 489.5 Q418.3 495.5 412.3 495.5 L250.9 495.5 Q244.9 495.5 244.9 501.5 L244.9 535"/>
+<path class="casing" d="M523.5 169 L523.5 186 Q523.5 192 517.5 192 L442.3 192 Q436.3 192 436.3 198 L436.3 330 Q436.3 336 430.3 336 L390.3 336 Q384.3 336 384.3 342 L384.3 370"/>
+<path class="implements" d="M523.5 169 L523.5 186 Q523.5 192 517.5 192 L442.3 192 Q436.3 192 436.3 198 L436.3 330 Q436.3 336 430.3 336 L390.3 336 Q384.3 336 384.3 342 L384.3 370"/>
+<path class="casing" d="M355.5 137 L355.5 186 Q355.5 192 349.5 192 L349 192 Q343 192 343 198 L343 370"/>
+<path class="implements" d="M355.5 137 L355.5 186 Q355.5 192 349.5 192 L349 192 Q343 192 343 198 L343 370"/>
+<path class="casing" d="M455.5 137 L455.5 208 Q455.5 214 461.5 214 L549.5 214 Q555.5 214 555.5 220 L555.5 237"/>
+<path class="implements" d="M455.5 137 L455.5 208 Q455.5 214 461.5 214 L549.5 214 Q555.5 214 555.5 220 L555.5 237"/>
 <g>
-<clipPath id="box0"><rect x="0.2" y="402" width="177" height="85" rx="6"/></clipPath>
-<rect x="0.2" y="402" width="177" height="85" rx="6" fill="#ffffff" filter="url(#shadow)"/>
-<g clip-path="url(#box0)"><rect x="0.2" y="402" width="177" height="53" fill="#f3f4f6"/></g>
-<line x1="0.2" y1="455" x2="177.2" y2="455" stroke="#d1d5db" stroke-width="1"/>
-<rect x="0.2" y="402" width="177" height="85" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
-<text x="88.7" y="433.5" class="name" fill="#1f2937" text-anchor="middle">Computer</text>
-<text x="12.2" y="475" class="member" fill="#2563eb"><tspan>+doMagic()</tspan><tspan dx="7" class="tag">«override»</tspan></text>
+<clipPath id="box0"><rect x="0.3" y="370" width="177" height="85" rx="6"/></clipPath>
+<rect x="0.3" y="370" width="177" height="85" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box0)"><rect x="0.3" y="370" width="177" height="53" fill="#f3f4f6"/></g>
+<line x1="0.3" y1="423" x2="177.3" y2="423" stroke="#d1d5db" stroke-width="1"/>
+<rect x="0.3" y="370" width="177" height="85" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="88.8" y="401.5" class="name" fill="#1f2937" text-anchor="middle">Computer</text>
+<text x="12.3" y="443" class="member" fill="#2563eb"><tspan>+doMagic()</tspan><tspan dx="7" class="tag">«override»</tspan></text>
 </g>
 <g>
 <clipPath id="box1"><rect x="133.6" y="237" width="120" height="53" rx="6"/></clipPath>
@@ -67,69 +67,63 @@
 <text x="193.6" y="280" class="name" fill="#1f2937" text-anchor="middle" font-style="italic">Device</text>
 </g>
 <g>
-<clipPath id="box2"><rect x="565.7" y="567" width="239" height="103" rx="6"/></clipPath>
-<rect x="565.7" y="567" width="239" height="103" rx="6" fill="#ffffff" filter="url(#shadow)"/>
-<g clip-path="url(#box2)"><rect x="565.7" y="567" width="239" height="53" fill="#f3f4f6"/></g>
-<line x1="565.7" y1="620" x2="804.7" y2="620" stroke="#d1d5db" stroke-width="1"/>
-<rect x="565.7" y="567" width="239" height="103" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
-<text x="685.2" y="598.5" class="name" fill="#1f2937" text-anchor="middle">Drill</text>
-<text x="577.7" y="640" class="member" fill="#dc2626"><tspan>+isPro() : boolean</tspan><tspan dx="7" class="tag">«override»</tspan></text>
-<text x="577.7" y="658" class="member" fill="#2563eb"><tspan>+charge()</tspan><tspan dx="7" class="tag">«override»</tspan></text>
+<clipPath id="box2"><rect x="517" y="535" width="169" height="85" rx="6"/></clipPath>
+<rect x="517" y="535" width="169" height="85" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box2)"><rect x="517" y="535" width="169" height="53" fill="#f3f4f6"/></g>
+<line x1="517" y1="588" x2="686" y2="588" stroke="#d1d5db" stroke-width="1"/>
+<rect x="517" y="535" width="169" height="85" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="601.5" y="566.5" class="name" fill="#1f2937" text-anchor="middle">Drill</text>
+<text x="529" y="608" class="member" fill="#2563eb"><tspan>+charge()</tspan><tspan dx="7" class="tag">«override»</tspan></text>
 </g>
 <g>
-<clipPath id="box3"><rect x="765.2" y="402" width="129" height="53" rx="6"/></clipPath>
-<rect x="765.2" y="402" width="129" height="53" rx="6" fill="#ffffff" filter="url(#shadow)"/>
-<g clip-path="url(#box3)"><rect x="765.2" y="402" width="129" height="53" fill="#fef2f2"/><rect x="765.2" y="402" width="129" height="5" fill="#dc2626"/></g>
-<rect x="765.2" y="402" width="129" height="53" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
-<text x="829.7" y="427" class="stereo" fill="#dc2626" text-anchor="middle">«abstract»</text>
-<text x="829.7" y="445" class="name" fill="#1f2937" text-anchor="middle" font-style="italic">ElectricTool</text>
+<clipPath id="box3"><rect x="646.3" y="370" width="129" height="53" rx="6"/></clipPath>
+<rect x="646.3" y="370" width="129" height="53" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box3)"><rect x="646.3" y="370" width="129" height="53" fill="#fef2f2"/><rect x="646.3" y="370" width="129" height="5" fill="#dc2626"/></g>
+<rect x="646.3" y="370" width="129" height="53" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="710.8" y="395" class="stereo" fill="#dc2626" text-anchor="middle">«abstract»</text>
+<text x="710.8" y="413" class="name" fill="#1f2937" text-anchor="middle" font-style="italic">ElectricTool</text>
 </g>
 <g>
-<clipPath id="box4"><rect x="478.2" y="402" width="239" height="85" rx="6"/></clipPath>
-<rect x="478.2" y="402" width="239" height="85" rx="6" fill="#ffffff" filter="url(#shadow)"/>
-<g clip-path="url(#box4)"><rect x="478.2" y="402" width="239" height="53" fill="#f3f4f6"/></g>
-<line x1="478.2" y1="455" x2="717.2" y2="455" stroke="#d1d5db" stroke-width="1"/>
-<rect x="478.2" y="402" width="239" height="85" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
-<text x="597.7" y="433.5" class="name" fill="#1f2937" text-anchor="middle">Hammer</text>
-<text x="490.2" y="475" class="member" fill="#dc2626"><tspan>+isPro() : boolean</tspan><tspan dx="7" class="tag">«override»</tspan></text>
+<clipPath id="box4"><rect x="478.3" y="370" width="120" height="53" rx="6"/></clipPath>
+<rect x="478.3" y="370" width="120" height="53" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box4)"><rect x="478.3" y="370" width="120" height="53" fill="#f3f4f6"/></g>
+<rect x="478.3" y="370" width="120" height="53" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="538.3" y="401.5" class="name" fill="#1f2937" text-anchor="middle">Hammer</text>
 </g>
 <g>
-<clipPath id="box5"><rect x="103.9" y="567" width="169" height="85" rx="6"/></clipPath>
-<rect x="103.9" y="567" width="169" height="85" rx="6" fill="#ffffff" filter="url(#shadow)"/>
-<g clip-path="url(#box5)"><rect x="103.9" y="567" width="169" height="53" fill="#f3f4f6"/></g>
-<line x1="103.9" y1="620" x2="272.9" y2="620" stroke="#d1d5db" stroke-width="1"/>
-<rect x="103.9" y="567" width="169" height="85" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
-<text x="188.4" y="598.5" class="name" fill="#1f2937" text-anchor="middle">Laptop</text>
-<text x="115.9" y="640" class="member" fill="#2563eb"><tspan>+charge()</tspan><tspan dx="7" class="tag">«override»</tspan></text>
+<clipPath id="box5"><rect x="103.9" y="535" width="169" height="85" rx="6"/></clipPath>
+<rect x="103.9" y="535" width="169" height="85" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box5)"><rect x="103.9" y="535" width="169" height="53" fill="#f3f4f6"/></g>
+<line x1="103.9" y1="588" x2="272.9" y2="588" stroke="#d1d5db" stroke-width="1"/>
+<rect x="103.9" y="535" width="169" height="85" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="188.4" y="566.5" class="name" fill="#1f2937" text-anchor="middle">Laptop</text>
+<text x="115.9" y="608" class="member" fill="#2563eb"><tspan>+charge()</tspan><tspan dx="7" class="tag">«override»</tspan></text>
 </g>
 <g>
-<clipPath id="box6"><rect x="852.7" y="567" width="239" height="103" rx="6"/></clipPath>
-<rect x="852.7" y="567" width="239" height="103" rx="6" fill="#ffffff" filter="url(#shadow)"/>
-<g clip-path="url(#box6)"><rect x="852.7" y="567" width="239" height="53" fill="#f3f4f6"/></g>
-<line x1="852.7" y1="620" x2="1091.7" y2="620" stroke="#d1d5db" stroke-width="1"/>
-<rect x="852.7" y="567" width="239" height="103" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
-<text x="972.2" y="598.5" class="name" fill="#1f2937" text-anchor="middle">Sander</text>
-<text x="864.7" y="640" class="member" fill="#dc2626"><tspan>+isPro() : boolean</tspan><tspan dx="7" class="tag">«override»</tspan></text>
-<text x="864.7" y="658" class="member" fill="#2563eb"><tspan>+charge()</tspan><tspan dx="7" class="tag">«override»</tspan></text>
+<clipPath id="box6"><rect x="734" y="535" width="169" height="85" rx="6"/></clipPath>
+<rect x="734" y="535" width="169" height="85" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box6)"><rect x="734" y="535" width="169" height="53" fill="#f3f4f6"/></g>
+<line x1="734" y1="588" x2="903" y2="588" stroke="#d1d5db" stroke-width="1"/>
+<rect x="734" y="535" width="169" height="85" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="818.5" y="566.5" class="name" fill="#1f2937" text-anchor="middle">Sander</text>
+<text x="746" y="608" class="member" fill="#2563eb"><tspan>+charge()</tspan><tspan dx="7" class="tag">«override»</tspan></text>
 </g>
 <g>
-<clipPath id="box7"><rect x="225.2" y="402" width="169" height="85" rx="6"/></clipPath>
-<rect x="225.2" y="402" width="169" height="85" rx="6" fill="#ffffff" filter="url(#shadow)"/>
-<g clip-path="url(#box7)"><rect x="225.2" y="402" width="169" height="53" fill="#f3f4f6"/></g>
-<line x1="225.2" y1="455" x2="394.2" y2="455" stroke="#d1d5db" stroke-width="1"/>
-<rect x="225.2" y="402" width="169" height="85" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
-<text x="309.7" y="433.5" class="name" fill="#1f2937" text-anchor="middle">Smartphone</text>
-<text x="237.2" y="475" class="member" fill="#2563eb"><tspan>+charge()</tspan><tspan dx="7" class="tag">«override»</tspan></text>
+<clipPath id="box7"><rect x="225.3" y="370" width="169" height="85" rx="6"/></clipPath>
+<rect x="225.3" y="370" width="169" height="85" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box7)"><rect x="225.3" y="370" width="169" height="53" fill="#f3f4f6"/></g>
+<line x1="225.3" y1="423" x2="394.3" y2="423" stroke="#d1d5db" stroke-width="1"/>
+<rect x="225.3" y="370" width="169" height="85" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="309.8" y="401.5" class="name" fill="#1f2937" text-anchor="middle">Smartphone</text>
+<text x="237.3" y="443" class="member" fill="#2563eb"><tspan>+charge()</tspan><tspan dx="7" class="tag">«override»</tspan></text>
 </g>
 <g>
-<clipPath id="box8"><rect x="601" y="237" width="164" height="85" rx="6"/></clipPath>
-<rect x="601" y="237" width="164" height="85" rx="6" fill="#ffffff" filter="url(#shadow)"/>
-<g clip-path="url(#box8)"><rect x="601" y="237" width="164" height="53" fill="#fef2f2"/><rect x="601" y="237" width="164" height="5" fill="#dc2626"/></g>
-<line x1="601" y1="290" x2="765" y2="290" stroke="#d1d5db" stroke-width="1"/>
-<rect x="601" y="237" width="164" height="85" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
-<text x="683" y="262" class="stereo" fill="#dc2626" text-anchor="middle">«abstract»</text>
-<text x="683" y="280" class="name" fill="#1f2937" text-anchor="middle" font-style="italic">Tool</text>
-<text x="613" y="310" class="member" fill="#dc2626" font-style="italic"><tspan>+isPro() : boolean</tspan></text>
+<clipPath id="box8"><rect x="540.5" y="237" width="120" height="53" rx="6"/></clipPath>
+<rect x="540.5" y="237" width="120" height="53" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box8)"><rect x="540.5" y="237" width="120" height="53" fill="#fef2f2"/><rect x="540.5" y="237" width="120" height="5" fill="#dc2626"/></g>
+<rect x="540.5" y="237" width="120" height="53" rx="6" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="600.5" y="262" class="stereo" fill="#dc2626" text-anchor="middle">«abstract»</text>
+<text x="600.5" y="280" class="name" fill="#1f2937" text-anchor="middle" font-style="italic">Tool</text>
 </g>
 <g>
 <clipPath id="box9"><rect x="0" y="72" width="120" height="85" rx="6"/></clipPath>
@@ -142,59 +136,33 @@
 <text x="12" y="145" class="member" fill="#2563eb" font-style="italic"><tspan>+doMagic()</tspan></text>
 </g>
 <g>
-<clipPath id="box10"><rect x="379.5" y="72" width="120" height="53" rx="6"/></clipPath>
-<rect x="379.5" y="72" width="120" height="53" rx="6" fill="#ffffff" filter="url(#shadow)"/>
-<g clip-path="url(#box10)"><rect x="379.5" y="72" width="120" height="53" fill="#eff6ff"/></g>
-<rect x="379.5" y="72" width="120" height="53" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="439.5" y="97" class="stereo" fill="#2563eb" text-anchor="middle">«interface»</text>
-<text x="439.5" y="115" class="name" fill="#1e40af" text-anchor="middle">Mobile</text>
+<clipPath id="box10"><rect x="345.5" y="72" width="120" height="53" rx="6"/></clipPath>
+<rect x="345.5" y="72" width="120" height="53" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box10)"><rect x="345.5" y="72" width="120" height="53" fill="#eff6ff"/></g>
+<rect x="345.5" y="72" width="120" height="53" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="405.5" y="97" class="stereo" fill="#2563eb" text-anchor="middle">«interface»</text>
+<text x="405.5" y="115" class="name" fill="#1e40af" text-anchor="middle">Mobile</text>
 </g>
 <g>
-<clipPath id="box11"><rect x="547.5" y="72" width="120" height="85" rx="6"/></clipPath>
-<rect x="547.5" y="72" width="120" height="85" rx="6" fill="#ffffff" filter="url(#shadow)"/>
-<g clip-path="url(#box11)"><rect x="547.5" y="72" width="120" height="53" fill="#eff6ff"/></g>
-<line x1="547.5" y1="125" x2="667.5" y2="125" stroke="#bfdbfe" stroke-width="1"/>
-<rect x="547.5" y="72" width="120" height="85" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="607.5" y="97" class="stereo" fill="#2563eb" text-anchor="middle">«interface»</text>
-<text x="607.5" y="115" class="name" fill="#1e40af" text-anchor="middle">Chargeable</text>
-<text x="559.5" y="145" class="member" fill="#2563eb" font-style="italic"><tspan>+charge()</tspan></text>
+<clipPath id="box11"><rect x="513.5" y="72" width="120" height="85" rx="6"/></clipPath>
+<rect x="513.5" y="72" width="120" height="85" rx="6" fill="#ffffff" filter="url(#shadow)"/>
+<g clip-path="url(#box11)"><rect x="513.5" y="72" width="120" height="53" fill="#eff6ff"/></g>
+<line x1="513.5" y1="125" x2="633.5" y2="125" stroke="#bfdbfe" stroke-width="1"/>
+<rect x="513.5" y="72" width="120" height="85" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="573.5" y="97" class="stereo" fill="#2563eb" text-anchor="middle">«interface»</text>
+<text x="573.5" y="115" class="name" fill="#1e40af" text-anchor="middle">Chargeable</text>
+<text x="525.5" y="145" class="member" fill="#2563eb" font-style="italic"><tspan>+charge()</tspan></text>
 </g>
 <path d="M60 157 L53 169 L67 169 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M418.2 125 L411.2 137 L425.2 137 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M389.5 125 L382.5 137 L396.5 137 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M489.5 125 L482.5 137 L496.5 137 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M657.5 157 L650.5 169 L664.5 169 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M575.5 157 L568.5 169 L582.5 169 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M557.5 157 L550.5 169 L564.5 169 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M418.3 125 L411.3 137 L425.3 137 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M355.5 125 L348.5 137 L362.5 137 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M455.5 125 L448.5 137 L462.5 137 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M623.5 157 L616.5 169 L630.5 169 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M541.5 157 L534.5 169 L548.5 169 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M523.5 157 L516.5 169 L530.5 169 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M193.6 290 L186.6 302 L200.6 302 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M683 322 L676 334 L690 334 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M167.2 487 L160.2 499 L174.2 499 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M829.7 455 L822.7 467 L836.7 467 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
-</g>
-<g>
-<rect x="297.5" y="710" width="560.8" height="182" rx="6" fill="#ffffff" stroke="#d1d5db"/>
-<text x="311.5" y="735" class="legend-title" fill="#1f2937">Legend</text>
-<path class="extends" d="M311.5 757 H347.5"/><path d="M359.5 757 L347.5 751 L347.5 763 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
-<text x="369.5" y="761" class="legend" fill="#1f2937">extends</text>
-<path class="implements" d="M311.5 779 H347.5"/><path d="M359.5 779 L347.5 773 L347.5 785 Z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-<text x="369.5" y="783" class="legend" fill="#1f2937">implements</text>
-<rect x="317.5" y="793" width="36" height="16" rx="3" fill="#eff6ff"/><rect x="317.5" y="793" width="36" height="16" rx="3" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4 3"/>
-<text x="369.5" y="805" class="legend" fill="#1f2937">interface</text>
-<rect x="317.5" y="815" width="36" height="16" rx="3" fill="#fef2f2"/><rect x="317.5" y="815" width="36" height="4" fill="#dc2626"/><rect x="317.5" y="815" width="36" height="16" rx="3" fill="none" stroke="#1f2937" stroke-width="1.3"/>
-<text x="369.5" y="827" class="legend" fill="#1f2937">abstract class</text>
-<rect x="317.5" y="837" width="36" height="16" rx="3" fill="#f3f4f6"/><rect x="317.5" y="837" width="36" height="16" rx="3" fill="none" stroke="#1f2937" stroke-width="1.3"/>
-<text x="369.5" y="849" class="legend" fill="#1f2937">class</text>
-<text x="505.6" y="761" class="member" fill="#1f2937">+ - # ~</text>
-<text x="583.8" y="761" class="legend" fill="#1f2937">public, private, protected, package</text>
-<text x="505.6" y="783" class="member" fill="#dc2626" font-style="italic">m()</text>
-<text x="583.8" y="783" class="legend" fill="#1f2937">abstract method (italic)</text>
-<text x="505.6" y="805" class="member" fill="#2563eb">m()</text>
-<text x="583.8" y="805" class="legend" fill="#1f2937">comes from an interface</text>
-<text x="505.6" y="827" class="member" fill="#dc2626">m()</text>
-<text x="583.8" y="827" class="legend" fill="#1f2937">comes from an abstract class</text>
-<text x="505.6" y="849" class="member" fill="#1f2937" text-decoration="underline">m()</text>
-<text x="583.8" y="849" class="legend" fill="#1f2937">static (underlined)</text>
-<text x="505.6" y="871" class="tag" fill="#6b7280">«override»</text>
-<text x="583.8" y="871" class="legend" fill="#1f2937">overrides an inherited method</text>
+<path d="M600.5 290 L593.5 302 L607.5 302 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M167.3 455 L160.3 467 L174.3 467 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M710.8 423 L703.8 435 L717.8 435 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round"/>
 </g>
 </svg>
