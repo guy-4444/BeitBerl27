@@ -8,8 +8,8 @@ public class HybridBattery implements WirelessChargeable, Recycleable {
     }
 
     @Override
-    public void charge() {
-
+    public void charge() throws RuntimeException {
+        throw new RuntimeException();
     }
 
 
